@@ -1,0 +1,24 @@
+{
+  "author_id": "204961091892019200",
+  "created_at": "2026-12-08T07:33:08Z",
+  "kind": "bug",
+  "last_message_id": "1579762741877673994",
+  "last_player_message_at": "2026-12-08T07:33:08Z",
+  "messages": [
+    {
+      "at": "2026-12-08T07:33:08Z",
+      "attachments": [
+        "https://cdn.discordapp.com/attachments/1579762741877673994/1579762742305497168/image.png?ex=6b190434&is=6b17b2b4&hm=407b16f2a64976e66766d1d5389c24eaa891ebe4f90af917df35d8f1ef6be14e&"
+      ],
+      "author": "ieb",
+      "author_id": "204961091892019200",
+      "bot": false,
+      "id": "1579762741877673994",
+      "staff": false,
+      "text": "Trying to buy iron mines, but it returns bad amount when attempting to buy"
+    }
+  ],
+  "thread_id": "1579762741877673994",
+  "title": "When attempting to buy buildings \"Bad amount\"",
+  "url": "https://discord.com/channels/708006319658893385/1579762741877673994"
+}
