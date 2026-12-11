@@ -1029,3 +1029,13 @@ Already shipped earlier (no work needed): trade deals on the revenue page (#212)
 - Fix: delete/null those rows first; deletion is refused (400, readable message) while the nation has an active loan or active bond (no walking away from debt / stiffing a lender). Regression test in `tests/test_account_deletion_flow.py`.
 - Also: Military page now shows the SAM interception chance (both templates); `templates/mechanics/war.html` documents SAM interception and the ground-battle/casualty formulas (the wiki bot indexes that page, so it can answer those questions after reindex).
 - Watch: any future table with an FK to users must be added to `delete_own_account`; reset_account was not changed.
+
+## 2026-12-11 — player bug sweep (branch sweep-bugs, not pushed)
+- **"Bad amount" buying iron mines**: the only source of that text was `/api/province/<id>/slot_cost` (auto-buy slots), which refused more than 100,000 slots. It now quotes up to the same ceiling as `/buy/land`, so the player sees how much gold they are short; remaining errors are readable sentences. The player's exact input was not known.
+- **Spies not rebuyable with Increased Funding**: `compute_display_limits` multiplied the room left (cap − owned) by 1.4 instead of the cap. Now cap = admin buildings × 10 × 7 // 5, minus owned. Same maximum as before (140 per 10 admin buildings).
+- **Two manpower numbers on Military**: the badge showed the recruit pool (`stats.manpower`), the text showed used / 10% cap. Both now show free = cap − used; the pool is mentioned only when it is lower.
+- **"Attack again" went to /wars**: `repeat_attack` had `@check_required`, but `warResult` pops `session["enemy_id"]`. Decorator removed (the enemy comes from the war row); `_claim_attack_slot` unchanged.
+- **Mass Purchase "also buy the slots I need"** (off by default): per province, slots + buildings inside one SAVEPOINT, so short on gold or materials buys nothing there. Preview includes the slot cost.
+- **Comfort** explained in `templates/mechanics/rations.html` (#comfort); since Population 2.0 it only affects rations distribution reach.
+- Tests: `tests/test_player_reports_dec.py`.
+- **Watch**: legacy `Military.get_limits` (attack_scripts/Nations.py, used only by tests) still has the old spy multiplier. Mass Purchase page already overflows sideways by ~105px at 390px (province table / rations badge), not touched here. Wiki bot needs a reindex to pick up the comfort text.

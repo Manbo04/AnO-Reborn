@@ -162,7 +162,7 @@
     <div class="templatedivcontent">
 
         <div class="infodiv">
-            <p class="templatecontentpleft"><strong>Manpower:</strong> {{ manpower | fmt }} &middot; <strong>Army size:</strong> {{ (manpower_used or 0) | fmt }} / {{ (manpower_cap or 0) | fmt }} (cap = 10% of working population)</p>
+            <p class="templatecontentpleft"><strong>Free manpower:</strong> {{ (manpower_free or 0) | fmt }} &middot; <strong>Army size:</strong> {{ (manpower_used or 0) | fmt }} / {{ (manpower_cap or 0) | fmt }} (cap = 10% of working population){% if (manpower or 0) < (manpower_free or 0) %} &middot; only {{ (manpower or 0) | fmt }} recruits are ready right now; more arrive over time{% endif %}</p>
             <p class="templatecontentpleft">Army size is capped at 10% of your working-age population. Each unit requires crew to recruit.</p>
         </div>
 

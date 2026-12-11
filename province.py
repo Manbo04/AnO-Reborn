@@ -1163,6 +1163,10 @@ def province_build_calc_api(pId):
     return resp
 
 
+# Largest slot quote we answer: the same ceiling /buy/land and /buy/cityCount accept.
+SLOT_QUOTE_MAX = 2147483647
+
+
 @bp.route("/api/province/<int:pId>/slot_cost", methods=["GET"])
 @login_required
 def province_slot_cost_api(pId):
@@ -1175,8 +1179,13 @@ def province_slot_cost_api(pId):
         n = int(request.args.get("n", "0"))
     except ValueError:
         n = 0
-    if n < 1 or n > 100000:
-        return jsonify(ok=False, error="Bad amount"), 400
+    # Player report 2026-12-08: this used to refuse anything over 100,000 with a
+    # bare "Bad amount", which a big auto-buy-slots order showed as its error.
+    # Quote it instead, so the player is told how much gold they are short.
+    if n < 1:
+        return jsonify(ok=False, error="Enter how many you want to build. Nothing was bought."), 400
+    if n > SLOT_QUOTE_MAX:
+        return jsonify(ok=False, error="That is more slots than can be bought at once. Try a smaller amount. Nothing was bought."), 400
     with get_request_cursor() as db:
         cost = slot_cost(db, session["user_id"], pId, slot, n)
         db.execute("SELECT gold FROM stats WHERE id=%s", (session["user_id"],))
@@ -2497,6 +2506,136 @@ def _plan_mass_purchase(db, user_id, unit, mode, quantity, province_ids, lock):
     }
 
 
+# "Also buy the land/city slots I need" on Mass Purchase (player request
+# 2026-11-22): same option as the single-province buildings tab, off by default.
+_SLOT_UNIT = {"city": "cityCount", "land": "land"}  # also the provinces column
+
+
+def _slot_quote(db, user_id, unit, plan):
+    """Read-only: the extra slots (and their gold) the planned building buys
+    would need. Returns (slot_type or None, slots, gold)."""
+    from app_core.economy.building_costs import (
+        CITY_UNITS,
+        LAND_UNITS,
+        get_slot_type,
+        land_city_purchase_cost,
+    )
+    from app_core.economy.building_purchase import _load_policies
+
+    slot = get_slot_type(unit) if unit not in MASS_LAND_CITY_UNITS else None
+    if not slot or not plan:
+        return None, 0, 0
+    ids = [p["id"] for p in plan]
+    # One query for every selected province (same maths as get_free_slots).
+    if slot == "city":
+        db.execute(
+            """
+            SELECT p.id, CAST(p.citycount AS INTEGER), COALESCE(SUM(ub.quantity), 0)
+            FROM provinces p
+            LEFT JOIN (
+                user_buildings ub
+                JOIN building_dictionary bd
+                    ON bd.building_id = ub.building_id
+                    AND bd.name = ANY(%s)
+            ) ON ub.province_id = p.id
+            WHERE p.id = ANY(%s)
+            GROUP BY p.id, p.citycount
+            """,
+            (list(CITY_UNITS), ids),
+        )
+    else:
+        db.execute(
+            """
+            SELECT p.id, p.land, COALESCE(SUM(ub.quantity), 0)
+            FROM provinces p
+            LEFT JOIN (
+                user_buildings ub
+                JOIN building_dictionary bd
+                    ON bd.building_id = ub.building_id
+                    AND bd.name = ANY(%s)
+            ) ON ub.province_id = p.id
+            WHERE p.id = ANY(%s)
+            GROUP BY p.id, p.land
+            """,
+            (list(LAND_UNITS), ids),
+        )
+    usage = {r[0]: (int(r[1] or 0), int(r[2] or 0)) for r in db.fetchall()}
+    policies = _load_policies(db, user_id)
+    mult = land_price_multiplier_for(active_keys(db, user_id))
+    slot_unit = _SLOT_UNIT[slot]
+    slots, gold = 0, 0
+    for p in plan:
+        owned, used = usage.get(p["id"], (0, 0))
+        missing = p["num"] - (owned - used)
+        if missing > 0:
+            slots += missing
+            gold += land_city_purchase_cost(slot_unit, owned, missing, policies, mult)
+    return slot, slots, gold
+
+
+def _buy_missing_slots(db, user_id, province_id, unit, num):
+    """Buy just the city/land slots this province lacks for `num` x `unit`.
+    Returns (slots bought, gold spent). Must run inside the caller's SAVEPOINT:
+    if the building purchase then fails (materials, biome...), rolling back
+    undoes the slots too, so a province never pays for slots it can't use."""
+    from app_core.economy.building_costs import get_slot_type, land_city_purchase_cost
+    from app_core.economy.building_purchase import _load_policies
+
+    slot = get_slot_type(unit)
+    if not slot:
+        return 0, 0
+    slot_unit = column = _SLOT_UNIT[slot]
+    db.execute(
+        f"SELECT CAST({column} AS INTEGER) FROM provinces "
+        "WHERE id = %s AND userId = %s FOR UPDATE",
+        (province_id, user_id),
+    )
+    row = db.fetchone()
+    if not row:
+        raise BuildingPurchaseError("You do not own this province.")
+    missing = num - get_free_slots(province_id, slot, db=db)
+    if missing <= 0:
+        return 0, 0
+    policies = _load_policies(db, user_id)
+    cost = land_city_purchase_cost(
+        slot_unit,
+        int(row[0] or 0),
+        missing,
+        policies,
+        land_price_multiplier_for(active_keys(db, user_id)),
+    )
+    total = cost + int(get_build_cost(unit, policies)["gold"]) * num
+    db.execute("SELECT gold FROM stats WHERE id = %s FOR UPDATE", (user_id,))
+    gold_row = db.fetchone()
+    gold = int(gold_row[0] or 0) if gold_row else 0
+    if total > gold:
+        raise BuildingPurchaseError(
+            f"Not enough money: need {total:,} gold including {missing:,} new "
+            f"{slot} slots, you have {gold:,}."
+        )
+    try:
+        ledger.spend_gold(db, user_id, cost)
+    except ledger.InsufficientFunds:
+        raise BuildingPurchaseError("You don't have enough money.")
+    db.execute(
+        f"UPDATE provinces SET {column} = {column} + %s WHERE id = %s AND userId = %s",
+        (missing, province_id, user_id),
+    )
+    db.execute(
+        "INSERT INTO purchase_audit (user_id, province_id, unit, units, "
+        "gold_before, gold_after, note) VALUES (%s,%s,%s,%s,%s,%s,%s)",
+        (user_id, province_id, slot_unit, missing, gold, gold - cost,
+         f"mass_buy_{slot_unit}"),
+    )
+    db.execute(
+        "INSERT INTO revenue (user_id, type, name, description, date, "
+        "resource, amount) VALUES (%s, %s, %s, %s, %s, %s, %s)",
+        (user_id, "expense", f"Buying {missing} {slot_unit} in a province.", "",
+         get_date(), slot_unit, missing),
+    )
+    return missing, cost
+
+
 @bp.route("/mass_purchase/preview", methods=["POST"])
 @login_required
 def mass_purchase_preview():
@@ -2521,7 +2660,14 @@ def mass_purchase_preview():
         gold_row = db.fetchone()
         gold = int(gold_row[0] or 0) if gold_row else 0
 
-        affordable = result["total_gold"] <= gold
+        slot_type, extra_slots, slot_gold = None, 0, 0
+        if data.get("auto_slots"):
+            slot_type, extra_slots, slot_gold = _slot_quote(
+                db, cId, params["unit"], result["plan"]
+            )
+        total_cost = result["total_gold"] + slot_gold
+
+        affordable = total_cost <= gold
         missing_resources = {}
         resources_needed = result.get("resources") or {}
         if resources_needed:
@@ -2547,7 +2693,10 @@ def mass_purchase_preview():
 
     return jsonify(
         {
-            "total_cost": result["total_gold"],
+            "total_cost": total_cost,
+            "slot_type": slot_type,
+            "extra_slots": extra_slots,
+            "slot_cost": slot_gold,
             "total_units": result["total_units"],
             "provinces": len(result["plan"]),
             "resources": result["resources"],
@@ -2612,11 +2761,17 @@ def _mass_buy_land_city(db, cId, unit, mode, quantity, province_ids):
     return len(plan), total, owned, None
 
 
-def _mass_buy_buildings(db, cId, unit, mode, quantity, province_ids):
+def _mass_buy_buildings(
+    db, cId, unit, mode, quantity, province_ids, auto_slots=False, slot_totals=None
+):
     """Per-province building purchase (each province succeeds or fails on
     its own, like before). Each province runs in its own SAVEPOINT so a
     failure halfway through purchase_building (e.g. resources deducted,
-    then gold short) can't leave a partial deduction behind."""
+    then gold short) can't leave a partial deduction behind.
+
+    With auto_slots, a province short on city/land slots buys exactly the
+    missing ones first, inside the same SAVEPOINT; `slot_totals["slots"]`
+    counts the slots that were actually kept."""
     result = _plan_mass_purchase(
         db, cId, unit, mode, quantity, province_ids, lock=False
     )
@@ -2626,10 +2781,15 @@ def _mass_buy_buildings(db, cId, unit, mode, quantity, province_ids):
     for p in result["plan"]:
         db.execute("SAVEPOINT mass_buy_building")
         try:
+            slots, slot_gold = 0, 0
+            if auto_slots:
+                slots, slot_gold = _buy_missing_slots(db, cId, p["id"], unit, p["num"])
             res = purchase_building(db, cId, p["id"], unit, p["num"])
             db.execute("RELEASE SAVEPOINT mass_buy_building")
             bought_in += 1
-            total_spent += res["gold_spent"]
+            total_spent += res["gold_spent"] + slot_gold
+            if slot_totals is not None:
+                slot_totals["slots"] = slot_totals.get("slots", 0) + slots
         except BuildingPurchaseError as exc:
             db.execute("ROLLBACK TO SAVEPOINT mass_buy_building")
             logger.info(
@@ -2890,8 +3050,14 @@ def mass_purchase_buy():
         flash("Select at least one province.", "error")
         return redirect("/mass_purchase")
 
+    auto_slots = request.form.get("auto_slots") == "1"
+    slot_totals = {}
     failures = []
     with get_request_cursor() as db:
+        if auto_slots:
+            # Same per-user lock as the single-province buy route, which writes
+            # land/cityCount as absolute values.
+            db.execute("SELECT pg_advisory_xact_lock(%s)", (cId,))
         if unit in MASS_LAND_CITY_UNITS:
             db.execute("SAVEPOINT mass_buy_land_city")
             try:
@@ -2910,7 +3076,8 @@ def mass_purchase_buy():
                 failures.append(msg)
         else:
             bought_in, total_spent, owned, failures = _mass_buy_buildings(
-                db, cId, unit, mode, quantity, province_ids
+                db, cId, unit, mode, quantity, province_ids,
+                auto_slots=auto_slots, slot_totals=slot_totals,
             )
 
     try:
@@ -2929,9 +3096,12 @@ def mass_purchase_buy():
     )
     if bought_in:
         how = f"up to {quantity}" if mode == "target" else f"{quantity}"
+        extra = ""
+        if slot_totals.get("slots"):
+            extra = f", including {slot_totals['slots']:,} new slots"
         flash(
             f"Bought {unit_display} ({how} each) in {bought_in} of "
-            f"{len(owned)} selected provinces (spent {total_spent:,} gold)."
+            f"{len(owned)} selected provinces (spent {total_spent:,} gold{extra})."
         )
     if failures:
         # Group identical error messages across provinces so players get a clear, concise reason
