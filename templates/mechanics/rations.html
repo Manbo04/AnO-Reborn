@@ -215,6 +215,34 @@
             <p class="templatecontentpleft">Banked rations above your storage buffer (14 days of consumption plus a bonus per distribution building) lose 2% of the excess per hour. Each distribution building adds storage: Food Bank 333,333, Gas Station 1,333,333, Distribution Center 2,000,000, Farmers Market 2,666,667, General Store 3,333,333, Mall 6,666,667 rations.</p>
         </div>
 
+        <!-- Comfort -->
+        <table class="templatetable" id="comfort">
+            <tr>
+                <th><span class="material-icons-outlined">groups</span> How Does Comfort Work? (Comfortable Population)</th>
+            </tr>
+        </table>
+        <div class="infodiv">
+            <p class="templatecontentpleft"><strong>Comfort (comfortable population) is how many people your nation can hold before your distribution buildings get less effective.</strong> It is one number for your whole nation. It is not a hard cap, and it is not the same as homes: homes decide how your population grows, comfort decides how far each distribution building reaches.</p>
+            <p class="templatecontentpleft"><strong>What raises it:</strong></p>
+            <ul class="templatecontentpleft">
+                <li>Everyone starts with 5,000,000.</li>
+                <li><strong>Cities</strong> (all your provinces added together): your first city adds about 750,000. Each one after adds a bit less, and cities can add at most 600,000,000.</li>
+                <li><strong>Land</strong> (all your provinces added together): your first land adds about 120,000. Each one after adds a bit less, and land can add at most 250,000,000.</li>
+                <li><strong>Happiness</strong> above 50 raises comfort by 0.08% per point (up to +4%); below 50 lowers it the same way.</li>
+                <li><strong>Pollution</strong> above 50 lowers comfort by 0.04% per point (up to -2%); below 50 raises it the same way.</li>
+            </ul>
+            <p class="templatecontentpleft">Comfort never drops below 5,000,000.</p>
+            <p class="templatecontentpleft"><strong>What happens when you go over it:</strong> nothing changes while your population is at or under comfort. Above it, every distribution building reaches fewer people (the square root of comfort &divide; population):</p>
+            <table class="templatetable">
+                <tr><th>Your population</th><th>Each building reaches</th><th>A Mall (5,000,000) serves</th></tr>
+                <tr><td>At or under comfort</td><td>100%</td><td>5,000,000</td></tr>
+                <tr><td>2&times; comfort</td><td>about 71%</td><td>about 3,500,000</td></tr>
+                <tr><td>4&times; comfort</td><td>50%</td><td>2,500,000</td></tr>
+            </table>
+            <p class="templatecontentpleft"><strong>Example:</strong> 20 cities and 100 land, with happiness and pollution both at 50, gives a comfort of about 31,500,000.</p>
+            <p class="templatecontentpleft"><strong>If you are over it:</strong> build more distribution buildings, or buy more cities and land to raise your comfort.</p>
+        </div>
+
         <!-- FAQ -->
         <table class="templatetable">
             <tr>

@@ -34,6 +34,28 @@
     flex: 1 1 160px;
     min-width: 0;
 }
+.page-mass-purchase .mass-purchase-auto-slots-box {
+    padding: 8px 14px 10px;
+    text-align: left;
+}
+.page-mass-purchase label.mass-purchase-auto-slots {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 44px;
+    margin: 0;
+    text-align: left;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.page-mass-purchase label.mass-purchase-auto-slots input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    flex: 0 0 20px;
+}
 .page-mass-purchase .mass-purchase-preview {
     margin-bottom: 16px;
 }
@@ -86,6 +108,14 @@
                         <option value="target">Bring each province up to</option>
                     </select>
                     <input class="loginsignupinput" id="massPurchaseQuantity" autocomplete="off" name="quantity" type="number" min="1" max="100000" inputmode="numeric" placeholder="Amount" />
+                </div>
+
+                <div class="game-glass game-panel mass-purchase-auto-slots-box">
+                    <label class="mass-purchase-auto-slots">
+                        <input type="checkbox" id="massPurchaseAutoSlots" name="auto_slots" value="1" />
+                        <span>Also buy the land/city slots I need</span>
+                    </label>
+                    <p style="font-size: 12.5px; line-height: 1.4; margin: 0;">For buildings. A province that is short on gold or materials buys nothing, slots included.</p>
                 </div>
             </div>
 
@@ -154,6 +184,9 @@
             var preview = document.getElementById('massPurchasePreview');
             var costEl = document.getElementById('massPurchasePreviewCost');
             var unitsEl = document.getElementById('massPurchasePreviewUnits');
+            var autoSlots = document.getElementById('massPurchaseAutoSlots');
+            // Same remembered choice as the province page (off until ticked).
+            try { autoSlots.checked = localStorage.getItem('ano_auto_slots') === '1'; } catch (e) { /* storage may be blocked */ }
             var timer = null;
             var seq = 0;
 
@@ -169,7 +202,7 @@
                 fetch('/mass_purchase/preview', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ building: unit, purchase_type: typeSelect.value, quantity: qty, province_ids: ids })
+                    body: JSON.stringify({ building: unit, purchase_type: typeSelect.value, quantity: qty, province_ids: ids, auto_slots: autoSlots.checked })
                 })
                 .then(function (r) { return r.json(); })
                 .then(function (data) {
@@ -185,6 +218,9 @@
                     costEl.textContent = fmt(data.total_cost) + ' gold';
                     costEl.style.color = data.affordable ? 'var(--success)' : 'var(--danger)';
                     var parts = [fmt(data.total_units) + ' ' + label + ' across ' + data.provinces + ' province' + (data.provinces === 1 ? '' : 's')];
+                    if (data.extra_slots > 0) {
+                        parts.push('includes ' + fmt(data.extra_slots) + ' extra ' + data.slot_type + ' slot' + (data.extra_slots === 1 ? '' : 's') + ' (' + fmt(data.slot_cost) + ' gold)');
+                    }
                     Object.keys(data.resources || {}).forEach(function (r) {
                         parts.push(fmt(data.resources[r]) + ' ' + r.replace(/_/g, ' '));
                     });
@@ -212,6 +248,10 @@
             unitSelect.addEventListener('change', schedule);
             typeSelect.addEventListener('change', schedule);
             qtyInput.addEventListener('input', schedule);
+            autoSlots.addEventListener('change', function () {
+                try { localStorage.setItem('ano_auto_slots', autoSlots.checked ? '1' : '0'); } catch (e) { /* ignore */ }
+                schedule();
+            });
         })();
         </script>
         {% else %}

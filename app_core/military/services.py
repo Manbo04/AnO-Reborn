@@ -81,7 +81,14 @@ def compute_display_limits(cId, db, units_row=None, stockpile_row=None):
     # Discord #military-recommendations 2026-09-16: one admin building now
     # oversees SPIES_PER_ADMIN_BUILDING spies (was 1). Counter-intelligence
     # agents share the same building-based ratio, as a separate pool.
-    spies = max(0, admin_buildings * SPIES_PER_ADMIN_BUILDING - military["spies"])
+    upgrades = get_upgrades(cId, db=db)
+    spy_capacity = admin_buildings * SPIES_PER_ADMIN_BUILDING
+    if upgrades.get("increasedfunding"):
+        # +40% applies to the CAPACITY. It used to multiply the room left under
+        # the un-boosted cap, so a nation above the base cap had 0 room and
+        # could never replace a lost spy (player report 2026-11-18).
+        spy_capacity = spy_capacity * 7 // 5
+    spies = max(0, spy_capacity - military["spies"])
     counter_intel_agents = max(
         0,
         admin_buildings * COUNTER_INTEL_PER_ADMIN_BUILDING
@@ -89,10 +96,6 @@ def compute_display_limits(cId, db, units_row=None, stockpile_row=None):
     )
     icbms = max(0, silos + 1 - military["icbms"])
     nukes = max(0, silos - military["nukes"])
-
-    upgrades = get_upgrades(cId, db=db)
-    if upgrades.get("increasedfunding"):
-        spies = int(spies * 1.4)
 
     if not upgrades.get("icbmsilo"):
         icbms = 0

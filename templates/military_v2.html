@@ -168,7 +168,10 @@
 
 <div class="templatediv">
 
-    {{ game_hero('Military', badge_icon='groups', badge_text='Manpower ' ~ (manpower | fmt), subtitle='Recruit and maintain your forces. Most units need manpower, which regenerates over time. Army size is capped: all your units together may use at most 10% of your working-age population (' ~ ((manpower_used or 0) | fmt) ~ ' / ' ~ ((manpower_cap or 0) | fmt) ~ ' used). How many you can field also depends on your buildings. A unit whose upkeep resource runs out deals no damage in battle until you restock it.') }}
+    {# Badge and text both show the same figure: 10% of working-age population minus what your units use.
+       stats.manpower (the recruit pool) is a second limit, mentioned only when it is the tighter one. #}
+    {% set pool_note = ' Only ' ~ ((manpower or 0) | fmt) ~ ' recruits are ready right now; more arrive over time.' if (manpower or 0) < (manpower_free or 0) else '' %}
+    {{ game_hero('Military', badge_icon='groups', badge_text='Free manpower ' ~ ((manpower_free or 0) | fmt), subtitle='Recruit and maintain your forces. Army size is capped: all your units together may use at most 10% of your working-age population (' ~ ((manpower_used or 0) | fmt) ~ ' / ' ~ ((manpower_cap or 0) | fmt) ~ ' used, ' ~ ((manpower_free or 0) | fmt) ~ ' free).' ~ pool_note ~ ' How many you can field also depends on your buildings. A unit whose upkeep resource runs out deals no damage in battle until you restock it.') }}
 
     <div class="templatedivcontent">
 

@@ -784,12 +784,16 @@ def _repeat_attack_ctx(war_id):
 
 @wars_bp.route("/war/<int:war_id>/repeat_attack", methods=["POST"])
 @login_required
-@check_required
 @no_vacation
 def repeat_attack(war_id):
     """Re-send the last attack made in this war with one click. Amounts are
     capped at what's still owned, so losses from the previous strike don't
-    turn the button into an error."""
+    turn the button into an error.
+
+    No @check_required here: warResult() pops session["enemy_id"] once a
+    battle resolves, so that guard bounced "Attack again" to /wars (player
+    report 2026-11-18). The enemy is derived from the war row below, and
+    _claim_attack_slot() still limits each prepared attack to one resolution."""
     cId = session["user_id"]
     entry = _last_attack_for(war_id)
     if not entry:
