@@ -3,7 +3,7 @@
   "ballot_id": "2026-10-30",
   "created_at": "2026-10-24T14:13:13Z",
   "kind": "suggestion",
-  "last_message_id": "1572963177207963691",
+  "last_message_id": "1580757973066846239",
   "last_player_message_at": "2026-11-19T13:14:05Z",
   "messages": [
     {
@@ -45,6 +45,18 @@
       "id": "1572963177207963691",
       "staff": true,
       "text": "Theres also merit in merely limiting nukes"
+    },
+    {
+      "at": "2026-12-11T01:27:49Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1580757973066846239",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@307290318590705667> update on this: limits on how much a nuke salvo or a drone/cruise strike can destroy are built, but still switched off while we test them. a once-or-twice-a-day cap on getting hit isn't built yet."
     }
   ],
   "poll_message_id": "1565827455342608521",

@@ -4,7 +4,7 @@
   "delivered_at": "2026-12-11T01:27:32Z",
   "delivered_nonce": "sweep1211-1572516148958724126",
   "kind": "bug",
-  "last_message_id": "1572516148958724126",
+  "last_message_id": "1580757909007114383",
   "last_player_message_at": "2026-11-18T07:37:45Z",
   "messages": [
     {
@@ -16,6 +16,18 @@
       "id": "1572516148958724126",
       "staff": false,
       "text": "I have the project for 40% more spies. I had max spies.\n\nLost 1 spy in espionage. Says max capacity, unable to rebuy lost spy"
+    },
+    {
+      "at": "2026-12-11T01:27:34Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1580757909007114383",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@249007223454433292> found it, the 40% spy project did its math on the wrong number, so once you were above the normal cap you couldn't replace losses. it's fixed, you'll be able to rebuy that spy once the next update is live."
     }
   ],
   "thread_id": "1572516148958724126",

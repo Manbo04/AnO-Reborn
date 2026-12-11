@@ -1,6 +1,6 @@
 {
   "channel_id": "1448838656730071117",
-  "last_message_id": "1580749209295134761",
+  "last_message_id": "1580949352426250381",
   "messages": [
     {
       "at": "2026-12-04T03:22:28Z",
@@ -197,6 +197,54 @@
       "staff": true,
       "supporter": false,
       "text": "I would feel so claustrofobic there"
+    },
+    {
+      "at": "2026-12-11T01:27:45Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1580757953026326580",
+      "reply_to": "1580556020651003907",
+      "staff": false,
+      "supporter": false,
+      "text": "<@333134132278460420> <@176063647880052737> late answer on comfort: it's how many people you can have before your distribution buildings start reaching fewer of them. cities and land raise it, happiness helps a bit, pollution hurts a bit. going over it doesn't break anything, you just need more distribution buildings. a full write-up is going on the rations wiki page with the next update."
+    },
+    {
+      "at": "2026-12-11T01:27:47Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1580757962853457992",
+      "reply_to": "1572280902959104043",
+      "staff": false,
+      "supporter": false,
+      "text": "<@720265672038285352> late reply on the province table being unreadable on phones: you're right to flag it, it's not fixed yet. it's on the list for the weekly fixes."
+    },
+    {
+      "at": "2026-12-11T10:05:32Z",
+      "attachments": [],
+      "author": "Peak Bot",
+      "author_id": "1463705109669220443",
+      "bot": true,
+      "id": "1580888260853633085",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": ""
+    },
+    {
+      "at": "2026-12-11T14:08:18Z",
+      "attachments": [],
+      "author": "Dede",
+      "author_id": "710359818329915443",
+      "bot": false,
+      "id": "1580949352426250381",
+      "reply_to": "1580888260853633085",
+      "staff": true,
+      "supporter": false,
+      "text": "Welcome welcome!"
     }
   ]
 }

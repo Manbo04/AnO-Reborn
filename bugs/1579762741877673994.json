@@ -4,8 +4,8 @@
   "delivered_at": "2026-12-11T01:27:34Z",
   "delivered_nonce": "sweep1211-1579762741877673994",
   "kind": "bug",
-  "last_message_id": "1579762741877673994",
-  "last_player_message_at": "2026-12-08T07:33:08Z",
+  "last_message_id": "1580824798265876562",
+  "last_player_message_at": "2026-12-11T05:53:22Z",
   "messages": [
     {
       "at": "2026-12-08T07:33:08Z",
@@ -18,6 +18,30 @@
       "id": "1579762741877673994",
       "staff": false,
       "text": "Trying to buy iron mines, but it returns bad amount when attempting to buy"
+    },
+    {
+      "at": "2026-12-11T01:27:36Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1580757919157461024",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@204961091892019200> sorry for the wait. i found one way you get that useless \"bad amount\" message (a very big order with the auto-buy land/city box ticked) and fixed it, it goes out with the next update. i couldn't reproduce your exact case though: how many iron mines did you type, and was that box ticked?"
+    },
+    {
+      "at": "2026-12-11T05:53:22Z",
+      "attachments": [],
+      "author": "ieb",
+      "author_id": "204961091892019200",
+      "bot": false,
+      "id": "1580824798265876562",
+      "reply_to": "1580757919157461024",
+      "staff": false,
+      "supporter": false,
+      "text": "It was over 100k with the box ticked seemed to do it"
     }
   ],
   "thread_id": "1579762741877673994",
