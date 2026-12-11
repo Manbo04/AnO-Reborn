@@ -54,6 +54,19 @@ ADMIN_ROLE = "1448838345433022666"
 # Owner, Admin, Developer, Moderator: their messages are marked staff=true so
 # the robot can tell a real staff approval from a player claiming one.
 STAFF_ROLES = {"1448838344334381156", ADMIN_ROLE, "1448838346523541648", MODERATOR_ROLE}
+# Supporter, Early Supporter, Patreon, Server Booster: marked supporter=true.
+SUPPORTER_ROLES = {"1448838389892776038", "1448838359391670273",
+                   "1463077143847370828", "716108609125089301"}
+CHAT = "1448838656730071117"
+ASK_THE_BOT = "1554909416384626780"
+# Public channels mirrored into chat/ so the weekly worker can answer people.
+# Never add a staff or private channel: the queue branch is public.
+MIRRORED_CHANNELS = {"chat": CHAT, "ask-the-bot": ASK_THE_BOT}
+# The only places an outbox message may go (plus threads already in the queue).
+OUTBOX_CHANNELS = {CHAT, ASK_THE_BOT, ANNOUNCEMENTS, STAFF_CHAT}
+# New weekly ballots are off (2026-12-11, Dede): changes are decided from
+# simulations and game data, with the mod team and supporters weighing in.
+VOTE_ENABLED = False
 TICKET_RE = re.compile(r"^ticket-\d+$")
 FOLDERS = {"bug": "bugs", "suggestion": "suggestions", "ticket": "tickets"}
 
@@ -160,7 +173,7 @@ def messages_after(channel_id, after_id):
     return msgs
 
 
-def send(channel_id, content, poll=None, ping_users=(), ping_roles=()):
+def send(channel_id, content, poll=None, ping_users=(), ping_roles=(), reply_to=None):
     """Post a message (split at 1900 chars). Mentions only what we list."""
     chunks, text = [], content
     while len(text) > 1900:
@@ -175,6 +188,8 @@ def send(channel_id, content, poll=None, ping_users=(), ping_roles=()):
             "content": chunk,
             "allowed_mentions": {"users": list(ping_users), "roles": list(ping_roles)},
         }
+        if reply_to and i == 0:
+            body["message_reference"] = {"message_id": reply_to, "fail_if_not_exists": False}
         if poll and i == len(chunks) - 1:
             body["poll"] = poll
         last = api("POST", f"/channels/{channel_id}/messages", body, write=True)
@@ -185,8 +200,8 @@ def send(channel_id, content, poll=None, ping_users=(), ping_roles=()):
 class Queue:
     def __init__(self, root):
         self.root = root
-        for d in ("bugs", "suggestions", "tickets", "results/bugs", "results/suggestions",
-                  "results/tickets", "ballots"):
+        for d in ("bugs", "suggestions", "tickets", "chat", "results/bugs",
+                  "results/suggestions", "results/tickets", "results/outbox", "ballots"):
             os.makedirs(os.path.join(root, d), exist_ok=True)
 
     def path(self, *parts):
@@ -214,19 +229,29 @@ class Queue:
 _STAFF_CACHE = {}
 
 
-def is_staff(user_id):
+def member_roles(user_id):
     if user_id not in _STAFF_CACHE:
         try:
             member = api("GET", f"/guilds/{GUILD}/members/{user_id}")
-            _STAFF_CACHE[user_id] = bool(STAFF_ROLES & set(member.get("roles", [])))
+            _STAFF_CACHE[user_id] = set(member.get("roles", []))
         except RuntimeError:
-            _STAFF_CACHE[user_id] = False  # left the server
+            _STAFF_CACHE[user_id] = set()  # left the server
     return _STAFF_CACHE[user_id]
+
+
+def is_staff(user_id):
+    return bool(STAFF_ROLES & member_roles(user_id))
+
+
+def is_supporter(user_id):
+    return bool(SUPPORTER_ROLES & member_roles(user_id))
 
 
 def slim(m):
     return {
         "staff": (not m["author"].get("bot")) and is_staff(m["author"]["id"]),
+        "supporter": (not m["author"].get("bot")) and is_supporter(m["author"]["id"]),
+        "reply_to": (m.get("message_reference") or {}).get("message_id"),
         "id": m["id"],
         "at": m["timestamp"][:19] + "Z",
         "author": m["author"].get("global_name") or m["author"]["username"],
@@ -326,6 +351,67 @@ def deliver_results(q, kind, asked=None):
     return posted
 
 
+def deliver_outbox(q):
+    """Post results/outbox/<name>.json: {channel_id, content, nonce, reply_to?,
+    ping_users?, ping_everyone_role?}. Used for chat replies and announcements.
+    Each file is sent at most once per nonce (recorded in outbox_sent.json)."""
+    sent = q.load("outbox_sent.json", default={}) or {}
+    posted = 0
+    for name, item in q.all("results/outbox"):
+        nonce = item.get("nonce")
+        channel = str(item.get("channel_id", ""))
+        content = (item.get("content") or "").strip()
+        if not nonce or not content or sent.get(name) == nonce:
+            continue
+        known_thread = any(os.path.exists(q.path(f, channel + ".json"))
+                           for f in ("bugs", "suggestions"))
+        if not channel.isdigit() or not (channel in OUTBOX_CHANNELS or known_thread):
+            print(f"outbox: {name} has a channel that is not allowed, skipping")
+            continue
+        # The role ping is only ever honoured in #announcements.
+        roles = [HUMAN_ROLE] if item.get("ping_everyone_role") and channel == ANNOUNCEMENTS else []
+        if roles:
+            content = f"<@&{HUMAN_ROLE}>\n{content}"
+        users = [str(u) for u in item.get("ping_users", []) if str(u).isdigit()][:5]
+        # Record + push BEFORE sending, so a crash can never double post.
+        sent[name] = nonce
+        q.save(sent, "outbox_sent.json")
+        push_queue(q, f"outbox {name}")
+        try:
+            send(channel, content, ping_users=users, ping_roles=roles,
+                 reply_to=item.get("reply_to"))
+        except Exception as e:
+            print(f"outbox: send failed for {name}: {e}")
+            continue
+        posted += 1
+    return posted
+
+
+def sync_chat(q, state):
+    """Keep the last messages of the public chat channels in chat/<name>.json."""
+    changed = 0
+    for name, cid in MIRRORED_CHANNELS.items():
+        rec = q.load("chat", name + ".json") or {
+            "channel_id": cid, "messages": [], "last_message_id": "0"}
+        after = rec["last_message_id"]
+        if after == "0":  # first run: start a week back, not at the channel's birth
+            week_ago = now() - dt.timedelta(days=7)
+            after = str((int(week_ago.timestamp() * 1000) - 1420070400000) << 22)
+        new = messages_after(cid, after)
+        if not new:
+            continue
+        for m in new:
+            s_ = slim(m)
+            if s_["author_id"] == state["bot_id"]:
+                s_["bot"] = True
+            rec["messages"].append(s_)
+        rec["messages"] = rec["messages"][-300:]
+        rec["last_message_id"] = new[-1]["id"]
+        q.save(rec, "chat", name + ".json")
+        changed += len(new)
+    return changed
+
+
 def pull_new(q, folder, tid, bot_id):
     """Append a thread's new Discord messages to its queue record.
     Returns True if a player (not the bot, not staff in a ticket) wrote."""
@@ -371,7 +457,8 @@ def live(q, state):
     """Post pending replies now, then watch the threads we just asked a question in."""
     asked = []
     n_rep = sum(deliver_results(q, k, asked) for k in ("bug", "suggestion", "ticket"))
-    print(f"live: replies_posted={n_rep} watching={len(asked)}")
+    n_out = deliver_outbox(q)
+    print(f"live: replies_posted={n_rep} outbox_posted={n_out} watching={len(asked)}")
     push_queue(q, f"live replies {iso(now())}")
     for _ in range(LIVE_POLLS):
         if not asked:
@@ -546,7 +633,18 @@ def tally_ballot(q, state):
         if item.get("yes") is not None:
             results.append(item)
             continue
-        msg = api("GET", f"/channels/{ballot['channel_id']}/messages/{item['message_id']}")
+        try:
+            msg = api("GET", f"/channels/{ballot['channel_id']}/messages/{item['message_id']}")
+        except RuntimeError as e:
+            if "-> 404" not in str(e):
+                raise
+            # The poll was deleted on Discord: void it instead of crashing every run.
+            print(f"tally: poll {item['message_id']} is gone, voiding it")
+            rec = q.load("suggestions", item["suggestion_id"] + ".json")
+            if rec:
+                rec["status"] = "void"
+                q.save(rec, "suggestions", item["suggestion_id"] + ".json")
+            continue
         poll = msg.get("poll") or {}
         res = poll.get("results") or {}
         if not res.get("is_finalized"):
@@ -584,6 +682,8 @@ def tally_ballot(q, state):
     def line(item):
         return f"- {item['question']} — **{item['yes']} yes / {item['no']} no**"
 
+    if not results:
+        return True  # every poll was deleted, nothing to report
     text = ["**Vote results are in.** Thanks to everyone who voted."]
     if passed:
         text += ["", "**Passed (will be built):**"] + [line(i) for i, _ in passed]
@@ -688,21 +788,24 @@ def main():
     n_bugs = sync_threads(q, state, "bug", BUG_FORUM)
     n_sugg = sync_threads(q, state, "suggestion", SUGGESTION_FORUM)
     n_tick = sync_tickets(q, state)
+    n_chat = sync_chat(q, state)
     n_rep = sum(deliver_results(q, k) for k in ("bug", "suggestion", "ticket"))
-    print(f"synced bugs={n_bugs} suggestions={n_sugg} tickets={n_tick} replies_posted={n_rep}")
+    n_out = deliver_outbox(q)
+    print(f"synced bugs={n_bugs} suggestions={n_sugg} tickets={n_tick} chat={n_chat} "
+          f"replies_posted={n_rep} outbox_posted={n_out}")
 
     nxt = parse(state.get("next_ballot_at") or iso(next_ballot_time(now())))
     state["next_ballot_at"] = iso(nxt)
     if now() >= nxt:
         if tally_ballot(q, state):
             closes = next_ballot_time(now())
-            items = ballot_items(q)
+            items = ballot_items(q) if VOTE_ENABLED else []
             if items:
                 open_ballot(q, state, items, closes,
                             "**New weekly vote.** One poll per suggestion posted since the last vote. "
                             "Yes wins = it gets built. Discuss in each suggestion's thread.")
             else:
-                print("no new suggestions this week")
+                print("no new ballot this week")
             weekly_staff_digest(q, state)
             state["next_ballot_at"] = iso(closes)
     q.save(state, "state.json")
