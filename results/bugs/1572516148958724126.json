@@ -1,0 +1,8 @@
+{
+  "status": "fixed",
+  "reply": "found it, the 40% spy project did its math on the wrong number, so once you were above the normal cap you couldn't replace losses. it's fixed, you'll be able to rebuy that spy once the next update is live.",
+  "nonce": "sweep1211-1572516148958724126",
+  "updated_at": "2026-12-11T01:27:15Z",
+  "branch": "fix/player-reports-dec",
+  "summary": "spy cap with 40% project"
+}

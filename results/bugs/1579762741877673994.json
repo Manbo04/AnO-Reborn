@@ -1,0 +1,8 @@
+{
+  "status": "needs_info",
+  "reply": "sorry for the wait. i found one way you get that useless \"bad amount\" message (a very big order with the auto-buy land/city box ticked) and fixed it, it goes out with the next update. i couldn't reproduce your exact case though: how many iron mines did you type, and was that box ticked?",
+  "nonce": "sweep1211-1579762741877673994",
+  "updated_at": "2026-12-11T01:27:15Z",
+  "branch": "fix/player-reports-dec",
+  "summary": "bad amount: one cause fixed, asked for details"
+}

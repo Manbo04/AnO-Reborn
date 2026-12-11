@@ -1,0 +1,9 @@
+{
+  "channel_id": "1571461749289259091",
+  "content": "<@249007223454433292> sorry for making you wait. done and going out with the next update: the auto-buy land/city checkbox on mass purchase, the two manpower numbers that didn't match, and \"attack again\" no longer dumps you back on the war page. buildings lost in a war are listed on the war history page (linked from Wars). still not done: the red problems bar on every page, drones and missiles on the war page, and a repair-all button.",
+  "ping_users": [
+    "249007223454433292"
+  ],
+  "nonce": "sweep1211-ui",
+  "reply_to": "1580069806734839839"
+}

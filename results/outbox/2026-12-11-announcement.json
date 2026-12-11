@@ -1,0 +1,6 @@
+{
+  "channel_id": "1448838647766847489",
+  "content": "**we're back to working on Affairs and Order**\n\nsorry for going quiet. here's where things stand.\n\n**fixed, going out with the next update** (not live yet)\n• spies you lose can be rebought if you have the +40% spy project\n• \"attack again\" actually repeats your attack\n• the military page shows one manpower number instead of two that disagreed\n• mass purchase can auto-buy the land and city slots you need\n• comfort is finally explained on the rations wiki page\n\n**balance**\nfrom now on changes are decided by simulations and game data, with the mod team and supporters weighing in, instead of weekly votes. new fixes for missiles, nukes and war reparations are built but switched off while we check them, and we'll say so here before anything changes.\n\nthere's now a weekly pass for bugs and balance. found something broken? post it in <#1449184910853144648>.\n",
+  "ping_everyone_role": true,
+  "nonce": "sweep1211-announcement"
+}
