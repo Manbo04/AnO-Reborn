@@ -1050,3 +1050,9 @@ All three are behind new flags created OFF by migration; with a flag off behavio
 - War guide, Wars page and attack screen text follow the flags. Rows in docs/ECONOMY_CHANGELOG.md. Tests: tests/test_sweep_balance_flags.py.
 - Open for Dede: air as the ICBM AP pool; with slow reparations Raze wars no longer plunder less than others.
 
+
+## 2026-12-11: red problems bar (flag `problems_bar`, OFF)
+
+- slotherer's request, listed in docs/BACKLOG.md. A bar under the section tabs on every page: provinces without power, rations short for the next hour, resources running out within 24h.
+- Loaded by `/api/problems` after the page renders, cached 120s per nation. app_core/problems_bar.py, tests/test_problems_bar.py.
+- Not checked in a real browser (production is not deploying; Railway unpaid). Check at 390px before turning the flag on.

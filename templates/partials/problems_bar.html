@@ -1,0 +1,31 @@
+{# Red problems bar (app_core/problems_bar.py). Hidden until the API returns something. #}
+<nav class="problems-bar" id="problems-bar" aria-label="Problems in your nation" hidden></nav>
+<style>
+.problems-bar { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 10px; padding: 2px 0 6px; max-width: 100%; }
+.problems-bar[hidden] { display: none; }
+.problems-bar a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px; border-radius: 8px; border: 1px solid #e5534b; background: rgba(229,83,75,.18); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.problems-bar a .material-icons-outlined { font-size: 18px; color: #ff8a82; }
+</style>
+<script>
+(function () {
+    var bar = document.getElementById('problems-bar');
+    fetch('/api/problems', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+        .then(function (data) {
+            (data.items || []).forEach(function (item) {
+                var a = document.createElement('a');
+                var icon = document.createElement('span');
+                a.href = item.href;
+                icon.className = 'material-icons-outlined';
+                icon.setAttribute('aria-hidden', 'true');
+                icon.textContent = item.icon;
+                a.appendChild(icon);
+                // textContent: province names are written by players.
+                a.appendChild(document.createTextNode(item.text));
+                bar.appendChild(a);
+            });
+            bar.hidden = !bar.children.length;
+        })
+        .catch(function () {});
+})();
+</script>

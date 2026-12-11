@@ -1388,6 +1388,9 @@ def create_app():
     )
     app.jinja_env.globals["icbm_action_points_on"] = _icbm_ap.enabled
     app.jinja_env.globals["war_reparations_slow_on"] = _reparation_rate.enabled
+    from app_core import problems_bar as _problems_bar
+
+    app.jinja_env.globals["problems_bar_on"] = _problems_bar.enabled
     app.jinja_env.globals["ledger_goods_buildings"] = _ledger_goods.LEDGER_BUILDINGS
 
     from extensions import socketio
