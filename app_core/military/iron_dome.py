@@ -5,6 +5,11 @@ Nukes target one province, so they face that province's domes. Drone and
 cruise-missile strikes hit buildings nationwide, so they face the nation's
 average dome coverage per province."""
 
+import math
+import random
+
+from app_core.feature_flags import is_on
+
 from .repositories import (
     adjust_resources_batch,
     get_manpower_and_gold,
@@ -12,6 +17,8 @@ from .repositories import (
     insert_revenue,
     update_manpower_and_gold,
 )
+
+FLAG_PER_PROJECTILE = "iron_dome_per_projectile"
 
 MAX_DOMES_PER_PROVINCE = 10
 DOME_GOLD_COST = 250_000
@@ -56,8 +63,35 @@ def has_star_wars(db, user_id) -> bool:
     return bool(db.fetchone())
 
 
+# Above this many projectiles the per-projectile rolls are drawn in one go from the
+# matching normal distribution (drone swarms can be very large).
+MAX_SINGLE_ROLLS = 10_000
+
+
+def per_projectile_enabled(user_id=None) -> bool:
+    """True when flag iron_dome_per_projectile is on. Unreadable = off."""
+    try:
+        return is_on(FLAG_PER_PROJECTILE, user_id)
+    except Exception:
+        return False
+
+
+def independent_intercepts(count, pct, rng=None):
+    """Hits out of `count` independent rolls, each succeeding with chance `pct`."""
+    rng = rng or random
+    if count <= 0 or pct <= 0:
+        return 0
+    if count <= MAX_SINGLE_ROLLS:
+        return sum(1 for _ in range(count) if rng.random() < pct)
+    spread = math.sqrt(count * pct * max(0.0, 1.0 - pct))
+    return min(count, max(0, int(round(rng.gauss(count * pct, spread)))))
+
+
 def roll_intercepts(db, defender_id, count, projectile_type, province_id=None, rng=None):
-    """How many of `count` incoming projectiles the defender's domes shoot down."""
+    """How many of `count` incoming projectiles the defender's domes shoot down.
+
+    Flag iron_dome_per_projectile (ships OFF): each projectile gets its own roll.
+    Off: count x chance, rounded, so a lone warhead is shot down never or always."""
     from wars.air_defense import calculate_iron_dome_interception
 
     if count <= 0:
@@ -66,6 +100,8 @@ def roll_intercepts(db, defender_id, count, projectile_type, province_id=None, r
     pct = calculate_iron_dome_interception(
         domes, projectile_type, has_star_wars(db, defender_id), rng=rng
     )
+    if per_projectile_enabled(defender_id):
+        return independent_intercepts(count, pct, rng=rng)
     return min(count, int(round(count * pct)))
 
 

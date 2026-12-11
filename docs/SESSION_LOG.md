@@ -1039,3 +1039,14 @@ Already shipped earlier (no work needed): trade deals on the revenue page (#212)
 - **Comfort** explained in `templates/mechanics/rations.html` (#comfort); since Population 2.0 it only affects rations distribution reach.
 - Tests: `tests/test_player_reports_dec.py`.
 - **Watch**: legacy `Military.get_limits` (attack_scripts/Nations.py, used only by tests) still has the old spy multiplier. Mass Purchase page already overflows sideways by ~105px at 390px (province table / rations badge), not touched here. Wiki bot needs a reindex to pick up the comfort text.
+
+## 2026-12-11: three balance fixes from the simulation review (branch `sweep-balance`, not pushed)
+
+All three are behind new flags created OFF by migration; with a flag off behaviour is unchanged.
+
+- `iron_dome_per_projectile`: one interception roll per projectile (app_core/military/iron_dome.py). Fixes a lone nuke/ICBM being intercepted 0% or 100% of the time.
+- `icbm_action_points`: ICBM strikes cost 3 air AP (wars/icbm_action_points.py, `_resolve_special_attack`). Nothing is charged for a refused strike.
+- `war_reparations_slow`: daily reparations 1/20 instead of 1/5 (app_core/game_ticks/reparation_rate.py).
+- War guide, Wars page and attack screen text follow the flags. Rows in docs/ECONOMY_CHANGELOG.md. Tests: tests/test_sweep_balance_flags.py.
+- Open for Dede: air as the ICBM AP pool; with slow reparations Raze wars no longer plunder less than others.
+

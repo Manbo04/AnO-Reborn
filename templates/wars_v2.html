@@ -196,7 +196,7 @@
             <div class="wars-mechanics-grid">
                 <div class="wars-mechanics-item">
                     <h3>Branch Action Points (AP)</h3>
-                    <p>Ground, air, and naval attacks cost 3 AP of their respective branch (start 6, max 12, regens +1 every hour). Drone strikes cost 2 air AP, cruise missiles cost 2 naval AP. Nukes and strategic airstrikes require no AP.</p>
+                    <p>Ground, air, and naval attacks cost 3 AP of their respective branch (start 6, max 12, regens +1 every hour). Drone strikes cost 2 air AP, cruise missiles cost 2 naval AP. {% if icbm_action_points_on is defined and icbm_action_points_on() %}ICBM strikes cost 3 air AP. {% endif %}Nukes and strategic airstrikes require no AP.</p>
                 </div>
                 <div class="wars-mechanics-item">
                     <h3>Entrenchment (Dig In)</h3>
