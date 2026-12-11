@@ -28,18 +28,18 @@ The `community-queue` branch is PUBLIC. Never write secrets, private ticket deta
 If `robot.lock` in the queue exists and is under 6 hours old, stop. Otherwise write {"started_at": "<now UTC>"}, commit and push it. Delete it in your final queue commit, also if you stop early.
 
 ## Weekly run, in order
-1. Check last week: did your earlier `claude/robot-*` branches reach `origin/master`? If not, CI failed; fix that first.
+1. Read docs/BACKLOG.md (open items and promises; keep it up to date in your branch). Then check last week: did your earlier `claude/robot-*` branches reach `origin/master`? If not, CI failed; fix that first.
 2. Bugs and tickets: every one with no result, or where a player wrote after your result's `updated_at`. Find the root cause, fix it, add a test that fails before and passes after. Anything needing the database, accounts, payments, refunds, bans or perks is `needs_staff`.
 3. Full sweep for problems nobody reported: run the tests and CI static checks, read recently changed code for bugs, run the exploit checklist (docs/templates/EXPLOIT_CHECKLIST.md) against one system per week (rotate: economy, market, war, missiles, coalitions, signup and tutorial). Fix real bugs.
 4. Balance: run the balance harness and guardrails. If a number is out of bounds, make ONE tuning change per week (not more), following docs/CHANGE_PIPELINE.md: write the problem and metric, simulate before and after, ship it behind a NEW feature flag that is OFF, write the rollback trigger, add a row to docs/ECONOMY_CHANGELOG.md. Never turn a flag on, and never change an existing live number without a flag. The owner flips flags at /admin/flags. If you cannot simulate it, do not change it; describe it in the staff note instead.
 5. One small addition or quality-of-life improvement, preferring things the mod team or supporters asked for. Mobile-first. Skip it if bugs filled the run. Large features and war-system rewrites need the owner: propose them in the staff note, don't build them. (Admin Sirius asked to stop reworking the war system apart from small tweaks.)
 6. New suggestions with no result: reply honestly (already exists / will look at it with a simulation / not planned and why). Write results/suggestions/<id>.json as {"triage": "...", "reply": "...", "nonce": "...", "updated_at": "..."}.
 7. Reply to everyone still waiting (see below).
-8. One announcement, only if something players would notice actually reached master this week.
+8. One announcement, only if something players would notice actually reached master this week. Describe it as going out with the next update unless staff confirmed it is live.
 9. Staff note, then write last_weekly.json, remove the lock, push the queue.
 
 ## Shipping code
-Branch `claude/robot-<UTC date>-<slug>` from latest origin/master; commit messages end with `Co-Authored-By: AnO robot <noreply@anthropic.com>`. Append an entry to docs/SESSION_LOG.md. Push the branch: an Action runs the full test suite and merges it if green, which deploys. Wait up to 30 minutes, checking `git fetch origin master` every few minutes. Only tell players something is fixed AFTER your commit is in origin/master. If it isn't merged, say nothing about it and mention it in the staff note.
+Branch `claude/robot-<UTC date>-<slug>` from latest origin/master; commit messages end with `Co-Authored-By: AnO robot <noreply@anthropic.com>`. Append an entry to docs/SESSION_LOG.md. Push the branch: an Action runs the full test suite and merges it if green, which deploys. Wait up to 30 minutes, checking `git fetch origin master` every few minutes. Only tell players something is fixed AFTER your commit is in origin/master. Merged is not the same as live (deploys have silently stopped before, and you cannot check the site), so say "fixed, goes out with the next update", never that it is live, unless a staff message confirms it. If it isn't merged, say nothing about it and mention it in the staff note.
 
 ## Replying (results/ files)
 - Bug: results/bugs/<id>.json = {"status": "fixed|needs_info|not_a_bug|cannot_fix", "reply": "...", "nonce": "<new random string>", "updated_at": "<UTC ISO8601 Z>", "branch": "...", "summary": "..."}
