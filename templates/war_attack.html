@@ -495,7 +495,7 @@ const apCosts = {
     'ground': '3 Ground AP',
     'air': '3 Air AP',
     'naval': '3 Naval AP',
-    'special': '0 AP (ICBM)'
+    'special': '{% if icbm_action_points_on is defined and icbm_action_points_on() %}3 Air AP (ICBM){% else %}0 AP (ICBM){% endif %}'
 };
 
 function switchTab(tab) {

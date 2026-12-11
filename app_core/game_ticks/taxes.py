@@ -759,21 +759,16 @@ def war_reparation_tax():
                 war_type_row = db.fetchone()
                 war_type = war_type_row[0] if war_type_row else None
 
+                # 20% per day, 5% for Raze wars; flag war_reparations_slow makes
+                # it 5% for every war type (reparation_rate.py)
+                from app_core.game_ticks import reparation_rate
+
+                rate = reparation_rate.daily_rate(war_type, loser)
+
                 for resource in Economy.resources:
                     resource_amount = resource_amounts.get(resource, 0) or 0
-
-                    # This condition lower or doesn't give reparation_tax at all
-                    # NOTE: for now it lowers to only 5% (the basic is 20%)
-                    if war_type == "Raze":
-                        eco.transfer_resources(
-                            resource, resource_amount * (1 / 20), winner
-                        )
-                    else:
-                        # transfer 20% of all resource
-                        # (TODO: implement if and alliance won how to give it)
-                        eco.transfer_resources(
-                            resource, resource_amount * (1 / 5), winner
-                        )
+                    # (TODO: implement if and alliance won how to give it)
+                    eco.transfer_resources(resource, resource_amount * rate, winner)
 
                 # Resources the loser parked in a coalition bank are taxed at the
                 # same rate when the flag is on (closes the bank-parking dodge).
@@ -784,7 +779,7 @@ def war_reparation_tax():
                         db,
                         loser,
                         winner,
-                        (1 / 20) if war_type == "Raze" else (1 / 5),
+                        rate,
                         Economy.resources,
                     )
                     # commit now: the next truce's transfer_resources uses its own

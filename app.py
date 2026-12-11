@@ -1379,6 +1379,15 @@ def create_app():
     from app_core import nuke_rework as _nuke_rework
 
     app.jinja_env.globals["nuke_rework_on"] = _nuke_rework.enabled
+    from app_core.military import iron_dome as _iron_dome
+    from wars import icbm_action_points as _icbm_ap
+    from app_core.game_ticks import reparation_rate as _reparation_rate
+
+    app.jinja_env.globals["iron_dome_per_projectile_on"] = (
+        _iron_dome.per_projectile_enabled
+    )
+    app.jinja_env.globals["icbm_action_points_on"] = _icbm_ap.enabled
+    app.jinja_env.globals["war_reparations_slow_on"] = _reparation_rate.enabled
     app.jinja_env.globals["ledger_goods_buildings"] = _ledger_goods.LEDGER_BUILDINGS
 
     from extensions import socketio

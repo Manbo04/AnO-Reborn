@@ -53,7 +53,7 @@
                 <table class="templatetable">
                     <tr><td><strong>Province damage</strong></td><td>10&times; normal. Each winning attack can destroy up to 25% of the buildings in one random enemy province</td></tr>
                     <tr><td><strong>Gold looted</strong></td><td>No gold taken</td></tr>
-                    <tr><td><strong>Daily plunder after the war</strong></td><td>Only 5% per day instead of 20% (see How a War Ends)</td></tr>
+                    <tr><td><strong>Daily plunder after the war</strong></td><td>{% if war_reparations_slow_on() %}5% per day, the same as other war types{% else %}Only 5% per day instead of 20%{% endif %} (see How a War Ends)</td></tr>
                 </table>
             </div>
             <div class="templatedivflex2left">
@@ -146,14 +146,14 @@
                 <table class="templatetable">
                     <tr><td><strong>Cost</strong></td><td>$16M + 80 t aluminium + 50 t components + 15 t gasoline</td></tr>
                     <tr><td><strong>Build Limit</strong></td><td>Silos + 1 (can build 1 without silos)</td></tr>
-                    <tr><td><strong>Launch Requirement</strong></td><td>An active war and at least 1 ICBM in stock. No silo is needed to fire, silos only raise how many you can hold</td></tr>
-                    <tr><td><strong>Target</strong></td><td>Enemy military units + random province damage. Iron Domes in the hit province can shoot down part of a salvo (up to half; more with the Star Wars Project tech)</td></tr>
+                    <tr><td><strong>Launch Requirement</strong></td><td>An active war and at least 1 ICBM in stock. No silo is needed to fire, silos only raise how many you can hold{% if icbm_action_points_on() %}. Each strike costs 3 air action points{% endif %}</td></tr>
+                    <tr><td><strong>Target</strong></td><td>Enemy military units + random province damage. Iron Domes in the hit province can shoot down part of a salvo (up to half; more with the Star Wars Project tech){% if iron_dome_per_projectile_on() %}. Each missile gets its own roll{% endif %}</td></tr>
                 </table>
                 <p class="templatecontentpleft" style="margin-top: 10px;"><em>Note: You need the ICBM Silo technology to buy ICBMs. With it you can hold 1 ICBM without any silos; silos let you store more and are needed to launch them in war.</em></p>
             </div>
             <div class="templatedivflex2left">
                 <h3 class="templatecontentheader"><span class="material-icons-outlined">dangerous</span> Nuclear Weapons (Nukes)</h3>
-                <p class="templatecontentpleft">The ultimate weapon. A nuke hits <strong>one province you choose</strong> and faces that province's Iron Domes. A single nuke is all-or-nothing: without the Star Wars Project tech it can't be shot down, with it the target province needs about 6&ndash;10 Iron Domes (10 is the maximum) for a real chance (roughly 35% at 6, almost certain at 9&ndash;10). A shot-down nuke is still used up. You review the expected damage and cost, then confirm, before it launches.</p>
+                <p class="templatecontentpleft">The ultimate weapon. A nuke hits <strong>one province you choose</strong> and faces that province's Iron Domes. {% if iron_dome_per_projectile_on() %}Every warhead gets its own interception roll: the more Iron Domes in the target province (10 is the maximum), the better the chance, about 46% at 10, or 57% with the Star Wars Project tech (each roll varies &plusmn;10%).{% else %}A single nuke is all-or-nothing: without the Star Wars Project tech it can't be shot down, with it the target province needs about 6&ndash;10 Iron Domes (10 is the maximum) for a real chance (roughly 35% at 6, almost certain at 9&ndash;10).{% endif %} A shot-down nuke is still used up. You review the expected damage and cost, then confirm, before it launches.</p>
                 <table class="templatetable">
                     {% if nuke_rework_on() %}
                     <tr><td><strong>Production</strong></td><td>Nukes are no longer bought. Each Nuclear Weapons Facility builds 1 missile every 72 hours from 120 t aluminium + 100 t components + 25 t gasoline + 20 t uranium, taken from your stock as it is built. Then you activate it from the Military page for gold</td></tr>
@@ -245,7 +245,12 @@
                     <tr><td><strong>Ground Attack</strong></td><td>3 ground AP</td></tr>
                     <tr><td><strong>Air Strike</strong></td><td>3 air AP</td></tr>
                     <tr><td><strong>Naval Attack</strong></td><td>3 naval AP</td></tr>
+                    {% if icbm_action_points_on() %}
+                    <tr><td><strong>ICBM Strike</strong></td><td>3 air AP, and the missiles are used up</td></tr>
+                    <tr><td><strong>Nukes</strong></td><td>No AP, but the missiles are used up</td></tr>
+                    {% else %}
                     <tr><td><strong>ICBMs / Nukes</strong></td><td>No AP, but the missiles are used up</td></tr>
+                    {% endif %}
                 </table>
             </div>
         </div>
@@ -313,7 +318,7 @@
                 <h3 class="templatecontentheader"><span class="material-icons-outlined">celebration</span> On Victory</h3>
                 <table class="templatetable">
                     <tr><td><strong>Resource Transfer</strong></td><td>Morale break or unconditional surrender: you take 20% of every resource the loser has (30% with Looting Teams). Conditional surrender: 10%</td></tr>
-                    <tr><td><strong>Daily plunder</strong></td><td>After a war ended by a morale break, the winner takes a further 20% of every one of the loser's resources each day for 7 days (5% if the war was Raze). Wars ended by a surrender, an agreed peace deal or the 7-day auto-end don't do this</td></tr>
+                    <tr><td><strong>Daily plunder</strong></td><td>After a war ended by a morale break, the winner takes a further {% if war_reparations_slow_on() %}5% of every one of the loser's resources each day for 7 days.{% else %}20% of every one of the loser's resources each day for 7 days (5% if the war was Raze).{% endif %} Wars ended by a surrender, an agreed peace deal or the 7-day auto-end don't do this</td></tr>
                     <tr><td><strong>Truce Timer</strong></td><td>The side that declared the war can't declare on the same nation again for 3 days. The other side can't declare back for 24 hours</td></tr>
                     <tr><td><strong>Civilian losses</strong></td><td>A won ground attack kills 1&ndash;3% of the hit province's population (bombers: 2&ndash;6%, and also destroy some enemy soldiers and tanks)</td></tr>
                 </table>

@@ -1207,6 +1207,15 @@ def _resolve_special_attack(attack_units, eId, target):
 
     if missile_pause.paused(session.get("user_id")):
         return error(403, missile_pause.MESSAGE)
+    # Flag icbm_action_points (ships OFF, wars/icbm_action_points.py).
+    from wars import icbm_action_points
+
+    attacker_id = session.get("user_id")
+    charge_ap = "icbms" in (
+        attack_units.selected_units_list or []
+    ) and icbm_action_points.enabled(attacker_id)
+    if charge_ap and attack_units.war_id is None:
+        return error(400, "Invalid attack request. Please start again.")
     target_amount = Military.get_particular_units_list(eId, [target])
     defender = Units(eId, {target: target_amount[0]}, selected_units_list=[target])
     # FIXED 2026-09-23: same replay race as warResult() (see its
@@ -1226,7 +1235,23 @@ def _resolve_special_attack(attack_units, eId, target):
     # both paths a war's combat can be resolved through.
     if attack_units.war_id is not None:
         with get_request_cursor() as db:
+            if charge_ap:
+                from wars.action_points import spend_action_points
+
+                # Before the replay guard: being short of points must not use it up.
+                ok_ap, ap_err = spend_action_points(
+                    db,
+                    attack_units.war_id,
+                    attacker_id,
+                    icbm_action_points.ICBM_AP_BRANCH,
+                    icbm_action_points.ICBM_AP_COST,
+                )
+                if not ok_ap:
+                    db.connection.rollback()
+                    return error(400, ap_err)
             if not _claim_attack_slot(db, attack_units.war_id):
+                if charge_ap:
+                    db.connection.rollback()  # a replay must not cost points
                 session.pop("attack_units", None)
                 session.pop("enemy_id", None)
                 session.pop("war_domain", None)
@@ -1244,6 +1269,10 @@ def _resolve_special_attack(attack_units, eId, target):
         attack_units, defender, defender.selected_units_list[0]
     )
     if isinstance(special_fight_result, str):
+        if charge_ap:  # nothing was fired
+            with get_request_cursor() as db:
+                icbm_action_points.refund(db, attack_units.war_id, attacker_id)
+                db.connection.commit()
         return special_fight_result
 
     if attack_units.war_id is not None:
