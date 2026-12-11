@@ -625,6 +625,7 @@
         {% include 'partials/onboarding_tutorial_popup.html' %}
         {% if session.get('user_id') %}{% include 'partials/discord_invite_popup.html' %}{% endif %}
         {% if session.get('user_id') %}{% include 'partials/section_tabs.html' %}{% endif %}
+        {% if session.get('user_id') and problems_bar_on(session['user_id']) %}{% include 'partials/problems_bar.html' %}{% endif %}
         {% block body %} {% endblock %}
 
         {% if email_verify_nudge %}

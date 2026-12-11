@@ -2,7 +2,8 @@
 
 ## Promised to players (2026-12-11)
 - Province table is unreadable on phones.
-- Red "problems" bar on every page; drones and missiles on the war page; repair-all for destroyed buildings.
+- Red "problems" bar: built behind flag problems_bar (OFF), needs a 390px check once deployed.
+- Drones and missiles on the war page; repair-all for destroyed buildings.
 - "Bad amount" when buying iron mines: not reproduced, waiting for details in the thread.
 - Biome lock-in: needs a simulation before any change.
 - Daily cap on how often a nation can be hit by nukes (suggested, not built).

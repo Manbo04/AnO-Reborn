@@ -544,6 +544,18 @@ def api_quick_search():
     return jsonify({"nations": nations, "coalitions": coalitions})
 
 
+@bp.route("/api/problems")
+@login_required
+def api_problems():
+    """Items for the red problems bar; empty while its flag is off."""
+    from app_core import problems_bar
+
+    user_id = session["user_id"]
+    if not problems_bar.enabled(user_id):
+        return jsonify({"items": []})
+    return jsonify({"items": problems_bar.nation_problems(user_id)})
+
+
 @bp.route("/api/notifications")
 @login_required
 def api_notifications():
