@@ -1,6 +1,6 @@
 {
   "channel_id": "1554909416384626780",
-  "last_message_id": "1581072895092981822",
+  "last_message_id": "1581348036762796073",
   "messages": [
     {
       "at": "2026-12-06T17:13:41Z",
@@ -301,6 +301,18 @@
       "staff": false,
       "supporter": false,
       "text": "I couldn't find a solid answer to that in the game's data. A staff member or another player may be able to help."
+    },
+    {
+      "at": "2026-12-12T16:32:31Z",
+      "attachments": [],
+      "author": "ieb",
+      "author_id": "204961091892019200",
+      "bot": false,
+      "id": "1581348036762796073",
+      "reply_to": "1581072597754314804",
+      "staff": false,
+      "supporter": false,
+      "text": "Farms are a bit better but slightly more expensive. Distribution centre's generally rule pretty hard. Try to split industry into different provinces for the bonuses. Put baux and alum in the same for some of the bonuses. And then just grow ig"
     }
   ]
 }
