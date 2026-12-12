@@ -1,6 +1,6 @@
 {
   "channel_id": "1448838656730071117",
-  "last_message_id": "1580949352426250381",
+  "last_message_id": "1581068672645070950",
   "messages": [
     {
       "at": "2026-12-04T03:22:28Z",
@@ -245,6 +245,78 @@
       "staff": true,
       "supporter": false,
       "text": "Welcome welcome!"
+    },
+    {
+      "at": "2026-12-11T16:19:04Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1580982262860750888",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "new alliance! https://affairsandorder.org/coalition/145"
+    },
+    {
+      "at": "2026-12-11T16:24:19Z",
+      "attachments": [],
+      "author": "Dede",
+      "author_id": "710359818329915443",
+      "bot": false,
+      "id": "1580983585014292511",
+      "reply_to": "1580982262860750888",
+      "staff": true,
+      "supporter": false,
+      "text": "Nice"
+    },
+    {
+      "at": "2026-12-11T16:25:08Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1580983787972460595",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "CORE will be somewhat of a democracy so everyone is heard"
+    },
+    {
+      "at": "2026-12-11T19:48:00Z",
+      "attachments": [],
+      "author": "Peak Bot",
+      "author_id": "1463705109669220443",
+      "bot": true,
+      "id": "1581034841028305068",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": ""
+    },
+    {
+      "at": "2026-12-11T20:00:01Z",
+      "attachments": [],
+      "author": "Justinian",
+      "author_id": "307290318590705667",
+      "bot": false,
+      "id": "1581037864970490009",
+      "reply_to": "1580983787972460595",
+      "staff": false,
+      "supporter": false,
+      "text": "Democracy is illegal"
+    },
+    {
+      "at": "2026-12-11T22:02:26Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1581068672645070950",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "can someone send me the link to the INTERKOSMOS server please"
     }
   ]
 }

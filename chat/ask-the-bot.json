@@ -1,6 +1,6 @@
 {
   "channel_id": "1554909416384626780",
-  "last_message_id": "1580069944496750734",
+  "last_message_id": "1581072895092981822",
   "messages": [
     {
       "at": "2026-12-06T17:13:41Z",
@@ -193,6 +193,114 @@
       "staff": false,
       "supporter": false,
       "text": "When you use the **Delete Province** action the province is removed permanently – its buildings, land **and its population are lost**. The code checks that you own the province, that you typed the exact name, and that you still have at least one other province, then it simply deletes the row from the `provinces` table. There is no step that transfers or saves the population elsewhere, and no game mechanic that lets you keep the people when a province is deleted. So once you confirm the deletion, the population that was in that province disappears."
+    },
+    {
+      "at": "2026-12-11T22:09:45Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1581070513491550220",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "whats a goodsetup to have in a providence"
+    },
+    {
+      "at": "2026-12-11T22:09:51Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1581070539827585168",
+      "reply_to": "1581070513491550220",
+      "staff": false,
+      "supporter": false,
+      "text": "A solid “starter” province that can keep its people fed, happy and tax‑rich usually includes these three parts:\n\n**1. Consumer‑goods supply (retail)**\n- Build **at least one retail building** so the province can get the full +50 % tax bonus. \n- The cheapest way is a **Food Bank** (covers 250 k people). If you expect >250 k pop, add a **General Store** (2.5 M) or a **Mall** (5 M) to keep the bonus at +50 % and avoid the 50 % penalty for shipped goods. \n- Remember the CG consumption rates: 1 CG / 80 000 working‑age citizens per hour (children 1.2 ×, elderly 2 ×, +20 % if you have Universal Healthcare). Keep your retail capacity at least equal to the province’s population so the tax bonus stays full.\n\n**2. Food‑ration distribution**\n- Rations also travel through the same building types. One **Food Bank** feeds 250 k people, a **Gas Station** 1 M, a **Distribution Center** 1.5 M, a **General Store** 2.5 M, a **Mall** 5 M. \n- Make sure the total capacity of your distribution buildings meets or exceeds the province’s population; otherwise you’ll lose the 30 % tax penalty for unfed citizens.\n\n**3. Production & income**\n- Put an **Industrial District** (produces 50 CG / hour with no inputs) to boost CG output and give you a steady tax base. \n- Add **farms** (each farm’s output = 100 rations / hour + land × 3, then multiplied by any productivity upgrades). More farms raise rations, which keep the population growing and avoid starvation penalties. \n- If you have the tech, a **Automotive Plant** can produce 160 CG / hour but will consume steel, aluminium and components, so only build it when you have those resources in surplus.\n\n**Typical “good” layout for a 1‑million‑pop province**\n\n| Building | Capacity | Main benefit |\n|----------|----------|--------------|\n| Food Bank | 250 k people | Supplies CG & rations, +50 % tax if it’s the only retail building |\n| General Store | 2.5 M"
+    },
+    {
+      "at": "2026-12-11T22:17:25Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1581072445341696222",
+      "reply_to": "1581070539827585168",
+      "staff": false,
+      "supporter": false,
+      "text": "26 coal plants \n1 food bank\n3 distribution centers\n17 parks\n1 high school\n301 farms\n300 fisheries\n150 lumber mills\n40 buaxite mines\n40 aluminum refineries\n\nthis is my build how is it?"
+    },
+    {
+      "at": "2026-12-11T22:17:35Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1581072487096127550",
+      "reply_to": "1581072445341696222",
+      "staff": false,
+      "supporter": false,
+      "text": "All the buildings in your list are valid game items. Here is how they are categorized in the game:\n\n* Coal plants are energy units.\n* Food banks and distribution centers are energy consumers.\n* Parks and high schools are public works.\n* Farms, fisheries, lumber mills, and bauxite mines are industry.\n* Aluminium refineries are processing.\n\nThe game data does not provide specific formulas, limits, or scoring metrics to judge if your exact quantities are optimal or balanced. I cannot give a quantitative assessment of this build. If you need advice on the ideal number of each building for your nation’s size, resources, or strategy, a staff member or another experienced player may be able to help."
+    },
+    {
+      "at": "2026-12-11T22:18:02Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1581072597754314804",
+      "reply_to": "1581072487096127550",
+      "staff": false,
+      "supporter": false,
+      "text": "i mean how good is my build and what should i change"
+    },
+    {
+      "at": "2026-12-11T22:18:04Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1581072605547471012",
+      "reply_to": "1581072597754314804",
+      "staff": false,
+      "supporter": false,
+      "text": "I couldn't find a solid answer to that in the game's data. A staff member or another player may be able to help."
+    },
+    {
+      "at": "2026-12-11T22:18:58Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1581072832765362361",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "fisheries vs farms"
+    },
+    {
+      "at": "2026-12-11T22:19:12Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1581072892064571473",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "you there?"
+    },
+    {
+      "at": "2026-12-11T22:19:13Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1581072895092981822",
+      "reply_to": "1581072892064571473",
+      "staff": false,
+      "supporter": false,
+      "text": "I couldn't find a solid answer to that in the game's data. A staff member or another player may be able to help."
     }
   ]
 }
