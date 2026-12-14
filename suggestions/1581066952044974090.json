@@ -2,8 +2,8 @@
   "author_id": "1455068968401375403",
   "created_at": "2026-12-11T21:55:36Z",
   "kind": "suggestion",
-  "last_message_id": "1581260598514163834",
-  "last_player_message_at": "2026-12-12T10:45:05Z",
+  "last_message_id": "1581725026783068233",
+  "last_player_message_at": "2026-12-13T17:30:33Z",
   "messages": [
     {
       "at": "2026-12-11T21:55:36Z",
@@ -40,6 +40,18 @@
       "staff": false,
       "supporter": false,
       "text": "Like 1 ration per person a day increased"
+    },
+    {
+      "at": "2026-12-13T17:30:33Z",
+      "attachments": [],
+      "author": "slotherer",
+      "author_id": "249007223454433292",
+      "bot": false,
+      "id": "1581725026783068233",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "Hmm... My military is eating up a ton of rations. And farms need (a significant amount of) workers which I'd rather allocate for steel mills. (I still think its weird and imbalanced that only certain buildings need workers while others dont). An option for me to spam food is fisheries which dont need workers.\n\nDefinitely needs balancing, but I'm just pointing out it has other factors that need to be looked at as well."
     }
   ],
   "status": "new",
