@@ -1,0 +1,25 @@
+{
+  "author_id": "656151892107198468",
+  "created_at": "2026-12-15T09:03:39Z",
+  "kind": "suggestion",
+  "last_message_id": "1582322237787209888",
+  "last_player_message_at": "2026-12-15T09:03:39Z",
+  "messages": [
+    {
+      "at": "2026-12-15T09:03:39Z",
+      "attachments": [],
+      "author": "Rhataes",
+      "author_id": "656151892107198468",
+      "bot": false,
+      "id": "1582322237787209888",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "Maybe add separate filters to the main leaderboard, so you can filter out nation in your war range/ on truce\nAnd a easier way to tell if you have a truce with someone so you cant declare on them"
+    }
+  ],
+  "status": "new",
+  "thread_id": "1582322237787209888",
+  "title": "Better war filtering",
+  "url": "https://discord.com/channels/708006319658893385/1582322237787209888"
+}
