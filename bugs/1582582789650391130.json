@@ -1,0 +1,24 @@
+{
+  "author_id": "249007223454433292",
+  "created_at": "2026-12-16T02:19:00Z",
+  "kind": "bug",
+  "last_message_id": "1582582789650391130",
+  "last_player_message_at": "2026-12-16T02:19:00Z",
+  "messages": [
+    {
+      "at": "2026-12-16T02:19:00Z",
+      "attachments": [],
+      "author": "slotherer",
+      "author_id": "249007223454433292",
+      "bot": false,
+      "id": "1582582789650391130",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "I have negative workers (short on 2.61m atm) but when I try to build some component factories needing 50m workers, its say OK! in the summary"
+    }
+  ],
+  "thread_id": "1582582789650391130",
+  "title": "Worker Calculation problem?",
+  "url": "https://discord.com/channels/708006319658893385/1582582789650391130"
+}

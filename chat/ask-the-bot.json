@@ -1,6 +1,6 @@
 {
   "channel_id": "1554909416384626780",
-  "last_message_id": "1582091405679927408",
+  "last_message_id": "1582595114705096785",
   "messages": [
     {
       "at": "2026-12-06T17:13:41Z",
@@ -687,6 +687,102 @@
       "staff": false,
       "supporter": false,
       "text": "It's up to you what you need/can use. And you can otherwise always try trade deals and the market for some extra cash"
+    },
+    {
+      "at": "2026-12-15T21:37:09Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1582511863525015553",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "should i get rid of military when its not in use"
+    },
+    {
+      "at": "2026-12-15T21:37:14Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1582511881271124129",
+      "reply_to": "1582511863525015553",
+      "staff": false,
+      "supporter": false,
+      "text": "You can’t “delete” or sell your military units once they’re built. \nThe game only lets you stop recruiting more units; any units you already have stay in your army and continue to count toward your army‑size cap and pay their hourly upkeep. If you’re over the cap you simply won’t be able to recruit additional troops until you drop below it (by population changes or by losing units in combat). So there’s no mechanic for getting rid of idle forces other than letting them be destroyed in battles or waiting for your population‑based cap to shrink."
+    },
+    {
+      "at": "2026-12-15T21:37:48Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1582512025161171047",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "how much do soilders cost per day"
+    },
+    {
+      "at": "2026-12-15T21:37:50Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1582512032798744727",
+      "reply_to": "1582512025161171047",
+      "staff": false,
+      "supporter": false,
+      "text": "I couldn't find a solid answer to that in the game's data. A staff member or another player may be able to help."
+    },
+    {
+      "at": "2026-12-16T01:41:39Z",
+      "attachments": [],
+      "author": "slotherer",
+      "author_id": "249007223454433292",
+      "bot": false,
+      "id": "1582573391863353406",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@1455068968401375403> you have to ask the bot questions"
+    },
+    {
+      "at": "2026-12-16T01:41:51Z",
+      "attachments": [],
+      "author": "slotherer",
+      "author_id": "249007223454433292",
+      "bot": false,
+      "id": "1582573443667460127",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "what is the formula for taxes?"
+    },
+    {
+      "at": "2026-12-16T01:41:57Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1582573465947476109",
+      "reply_to": "1582573443667460127",
+      "staff": false,
+      "supporter": false,
+      "text": "I couldn't find a solid answer to that in the game's data. A staff member or another player may be able to help."
+    },
+    {
+      "at": "2026-12-16T03:07:58Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1582595114705096785",
+      "reply_to": "1582573391863353406",
+      "staff": false,
+      "supporter": false,
+      "text": "I was"
     }
   ]
 }
