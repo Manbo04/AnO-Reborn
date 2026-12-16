@@ -1,6 +1,6 @@
 {
   "channel_id": "1554909416384626780",
-  "last_message_id": "1582595114705096785",
+  "last_message_id": "1582808735359963147",
   "messages": [
     {
       "at": "2026-12-06T17:13:41Z",
@@ -783,6 +783,54 @@
       "staff": false,
       "supporter": false,
       "text": "I was"
+    },
+    {
+      "at": "2026-12-16T17:06:21Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1582806102675038219",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "how do i make consumer goods?"
+    },
+    {
+      "at": "2026-12-16T17:06:26Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1582806121356460177",
+      "reply_to": "1582806102675038219",
+      "staff": false,
+      "supporter": false,
+      "text": "**How consumer goods are produced**\n\n- **Retail buildings** (the “shops”) create consumer goods automatically – they need **no input resources**. \n - Food Bank → covers 250 000 people \n - Gas Station → covers 1 000 000 people \n - Distribution Center → covers 1 500 000 people (default if a building type isn’t listed) \n - General Store → covers 2 500 000 people \n - Mall → covers 5 000 000 people \n\n Each of these buildings adds the listed capacity to your province’s consumer‑goods supply and counts toward the +50 % tax bonus when the province is fully covered.\n\n- **Industrial Districts** also produce consumer goods, **50 CG per hour** each, with no resource cost.\n\n- **Specialised factories** can make consumer goods but consume other resources: \n - **Automotive Plants** → 160 CG / hour, but they require steel, aluminium and components. \n - **Workshops** and **Jewelry Stores** also output consumer goods while using their own input resources.\n\n- All consumer goods you produce go into your **national stockpile**; they are then distributed to citizens through the retail buildings in each province.\n\n**Tips to get enough consumer goods**\n\n1. Build at least one retail building in every province (any type will work, but larger buildings give more capacity). \n2. Add Industrial Districts or Automotive Plants for extra CG if you have the required inputs. \n3. Check the “consumer‑goods” section on your province page to see whether you’re supplied locally or need to ship from another province (shipped goods count at 50 % efficiency after the grace period). \n4. If you’re short, you can buy consumer goods on the market or sell surplus for gold when prices are high."
+    },
+    {
+      "at": "2026-12-16T17:16:45Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1582808717295091733",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "why when im producing consumer goods and making more than i consume it still says my citizens have none even with distribution centers?"
+    },
+    {
+      "at": "2026-12-16T17:16:49Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1582808735359963147",
+      "reply_to": "1582808717295091733",
+      "staff": false,
+      "supporter": false,
+      "text": "**What’s really happening**\n\n- Consumer‑goods (CG) are only “used” by citizens if a province can **reach** them with retail capacity. \n- Each retail building supplies a fixed number of people (Food Bank 250 k, Gas Station 1 M, Distribution Center 1.5 M, General Store 2.5 M, Mall 5 M). \n- The province’s own retail capacity is applied **full‑effect**. Any spare capacity can be shipped to other provinces, but **shipped goods only count at 50 %** (the rest is lost in transport) because the grace period ended on 4 Oct 2026. \n\nSo even if you are producing more CG than the total demand, a province that has **no retail building or not enough capacity** will show “citizens have none”.\n\n**Why you still see “none”**\n\n1. **Missing or insufficient retail capacity in the province** \n - If the province has no Food Bank, Distribution Center, Gas Station, General Store or Mall, it relies on shipped goods → only 50 % of the shipped amount is counted. \n - If you have a retail building but its capacity is lower than the province’s population, the shortfall is treated as “undersupplied” and the tax bonus is reduced proportionally (often to 0 %). \n\n2. **Grace period is over** \n - Until 4 Oct 2026 shipped goods counted at 100 %. After that date they count at **0.5** efficiency, so you need **local capacity** to get the full benefit. \n\n3. **Goods are still being taken from the national stockpile** \n - Shipped goods still consume the full amount from your stockpile, even though only half counts for the province. If you run low on CG overall, the province will appear empty despite production. \n\n**What to fix**\n\n- **Place at least one retail building in every province** (a Distribution Center is cheap and gives 1.5 M capacity). \n- Make sure the total capacity in a province ≥ its population (use the table above to calculate). \n- Check the province page – it will tell you whether the province is"
     }
   ]
 }
