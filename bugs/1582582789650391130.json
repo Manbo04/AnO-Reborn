@@ -4,8 +4,8 @@
   "delivered_at": "2026-12-17T14:21:22Z",
   "delivered_nonce": "d6515af9f29643f3aed7bf2fdca7885b",
   "kind": "bug",
-  "last_message_id": "1582582789650391130",
-  "last_player_message_at": "2026-12-16T02:19:00Z",
+  "last_message_id": "1583127129997049999",
+  "last_player_message_at": "2026-12-17T14:22:00Z",
   "messages": [
     {
       "at": "2026-12-16T02:19:00Z",
@@ -18,6 +18,30 @@
       "staff": false,
       "supporter": false,
       "text": "I have negative workers (short on 2.61m atm) but when I try to build some component factories needing 50m workers, its say OK! in the summary"
+    },
+    {
+      "at": "2026-12-17T14:21:25Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1583126979841101845",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@249007223454433292> <@249007223454433292> thanks, i found that the mass purchase screen had no worker check at all, so it could not warn you. the province page does. i'm working on it, nothing to promise yet. which screen did you see the OK on, mass purchase or a single province? and the exact line it showed would help."
+    },
+    {
+      "at": "2026-12-17T14:22:00Z",
+      "attachments": [],
+      "author": "slotherer",
+      "author_id": "249007223454433292",
+      "bot": false,
+      "id": "1583127129997049999",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "Single province purchase screen. Sorry I didn't screenshot it"
     }
   ],
   "thread_id": "1582582789650391130",
