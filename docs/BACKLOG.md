@@ -18,3 +18,7 @@
 - Nuclear power costs far more per energy than any other source: needs a simulated proposal.
 - Nations with an unrecognised biome value can build every mine (app_core/economy/biome_buildings.py).
 - Mass purchase page scrolls sideways at 390px.
+
+## Added 2026-12-17
+- Mass Purchase preview now warns about unfilled jobs (shipped via PR, check it merged). Waiting on live reproduction details from the reporter.
+- Open suggestions to look at with a simulation: farm/ration balance (thread of 2026-12-11), sanctions making growth hard, leaderboard filters for war range/truce, alliance Discord link on coalition page.

@@ -231,6 +231,12 @@
                         });
                     }
                     if (data.total_cost > data.gold) parts.push('you have ' + fmt(data.gold) + ' gold');
+                    var wf = data.workforce;
+                    if (wf) {
+                        parts.push(wf.unfilled > 0
+                            ? 'not enough workers: ' + fmt(wf.unfilled) + ' jobs unfilled, all production runs at ' + Math.round(wf.efficiency * 100) + '%'
+                            : 'adds ' + fmt(wf.new_jobs) + ' jobs (workers OK)');
+                    }
                     unitsEl.textContent = parts.join(' · ');
                 })
                 .catch(function () { preview.hidden = true; });

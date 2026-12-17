@@ -2636,6 +2636,44 @@ def _buy_missing_slots(db, user_id, province_id, unit, num):
     return missing, cost
 
 
+def _safe_workforce_quote(unit, total_units):
+    try:
+        return _mass_workforce_quote(unit, total_units)
+    except Exception:
+        logging.getLogger(__name__).exception("mass preview workforce quote failed")
+        return None
+
+
+def _mass_workforce_quote(unit, total_units, wf=None):
+    """Workers check for the Mass Purchase preview, same rule as the province
+    page's buy preview (static/js/province-ui.js previewFor): total jobs after
+    the order vs. the workers the nation has. Display only. Returns None for
+    buildings with no jobs (cities/land, parks...)."""
+    import variables
+
+    jobs_each = int(
+        (variables.BUILDING_EMPLOYMENT_MATRICES.get(unit) or {}).get("worker_count", 0) or 0
+    )
+    if jobs_each <= 0 or total_units <= 0:
+        return None
+    if wf is None:
+        from app_core.game_ticks.population import apply_workforce_hiring_and_debuffs
+
+        wf = apply_workforce_hiring_and_debuffs(session["user_id"]) or {}
+    needed = int(wf.get("jobs_needed") or 0) + jobs_each * int(total_units)
+    available = int(wf.get("jobs_available") or 0)
+    ratio = (available / needed) if needed else 1.0
+    return {
+        "new_jobs": jobs_each * int(total_units),
+        "jobs_after": needed,
+        "workers": available,
+        "unfilled": max(0, needed - available),
+        "efficiency": min(
+            1.0, max(float(getattr(variables, "PRODUCTION_EFFICIENCY_MIN", 0.2)), ratio)
+        ),
+    }
+
+
 @bp.route("/mass_purchase/preview", methods=["POST"])
 @login_required
 def mass_purchase_preview():
@@ -2703,6 +2741,7 @@ def mass_purchase_preview():
             "gold": gold,
             "affordable": affordable,
             "missing_resources": missing_resources,
+            "workforce": _safe_workforce_quote(params["unit"], result["total_units"]),
         }
     )
 
