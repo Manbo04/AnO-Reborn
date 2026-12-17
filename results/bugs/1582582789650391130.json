@@ -1,0 +1,8 @@
+{
+ "status": "needs_info",
+ "reply": "<@249007223454433292> thanks, i found that the mass purchase screen had no worker check at all, so it could not warn you. the province page does. i'm working on it, nothing to promise yet. which screen did you see the OK on, mass purchase or a single province? and the exact line it showed would help.",
+ "nonce": "d6515af9f29643f3aed7bf2fdca7885b",
+ "updated_at": "2026-12-17T14:21:06Z",
+ "branch": "claude/robot-20261217-mass-workers",
+ "summary": "Mass Purchase preview lacked a workers check; fix pending merge."
+}

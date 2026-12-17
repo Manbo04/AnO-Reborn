@@ -1,0 +1,5 @@
+{
+ "channel_id": "710713943190011905",
+ "nonce": "b27671b782ea4db78083517b44325232",
+ "content": "weekly run: one fix pushed (PR 351): mass purchase preview now warns when an order leaves jobs unfilled (it had no workers check). ci is green on it but it did NOT auto-merge: the robot-automerge workflow hasn't run since 2026-10-13, so it needs a human merge. i told the player nothing is promised yet. no balance change this week: only synthetic balance data is available offline and the queued flags (strike cap, iron dome, icbm AP, slow reparations etc.) still wait on the owner. i replied to 4 suggestion threads (farms/rations, alliance discord link, leaderboard filters for war range/truce, sanctions). no announcement since nothing is on master yet. needs a human: merge PR 351, look at why robot-automerge stopped, and decide on the flags listed in the backlog."
+}
