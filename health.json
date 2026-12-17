@@ -1,24 +1,24 @@
 {
   "deploy": {
-    "alerted_at": "2026-12-17T19:14:13Z",
-    "checked_at": "2026-12-17T19:14:13Z",
-    "healed_at": "2026-12-17T19:14:13Z",
-    "msg": "live game still runs 01735f74, but 06c64e4c was deployed 9708 min ago and never went live",
+    "alerted_at": "2026-12-17T22:59:43Z",
+    "checked_at": "2026-12-17T22:59:43Z",
+    "healed_at": "2026-12-17T22:59:43Z",
+    "msg": "live game still runs 01735f74, but 06c64e4c was deployed 9933 min ago and never went live",
     "ok": false,
     "since": "2026-12-12T06:04:09Z"
   },
   "pipeline": {
-    "checked_at": "2026-12-17T19:14:13Z",
+    "checked_at": "2026-12-17T22:59:43Z",
     "msg": "ok",
     "ok": true
   },
   "site": {
-    "checked_at": "2026-12-17T19:14:13Z",
+    "checked_at": "2026-12-17T22:59:43Z",
     "msg": "ok",
     "ok": true
   },
   "ticks": {
-    "checked_at": "2026-12-17T19:14:13Z",
+    "checked_at": "2026-12-17T22:59:43Z",
     "msg": "ok",
     "ok": true
   }
