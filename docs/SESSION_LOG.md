@@ -1050,3 +1050,9 @@ All three are behind new flags created OFF by migration; with a flag off behavio
 - War guide, Wars page and attack screen text follow the flags. Rows in docs/ECONOMY_CHANGELOG.md. Tests: tests/test_sweep_balance_flags.py.
 - Open for Dede: air as the ICBM AP pool; with slow reparations Raze wars no longer plunder less than others.
 
+
+## 2026-12-17 — weekly worker: Mass Purchase workers warning
+- Report (slotherer): nation short ~2.6m workers, ordering component factories still looked fine. The province page already warned (static/js/province-ui.js), but the Mass Purchase preview had no workers check at all.
+- Fix: `/mass_purchase/preview` (province.py `_mass_workforce_quote`) returns jobs after the order, unfilled jobs and resulting efficiency using `apply_workforce_hiring_and_debuffs`; `mass_purchase_v2.html` shows "not enough workers: N jobs unfilled, production runs at X%" or "adds N jobs (workers OK)". Display only, `purchase_building` unchanged.
+- Test: tests/test_mass_purchase_workforce.py. The player's exact screen was not known (could also be the province page); not reproduced against live data.
+- Watch: the preview counts workers by the same function as the province page; legacy template mass_purchase.html has no live preview. No balance change this week (only synthetic balance data available offline; queued flags still await the owner).
