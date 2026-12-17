@@ -4,7 +4,7 @@
   "delivered_at": "2026-12-17T14:21:30Z",
   "delivered_nonce": "2932da33661441f797826f0cb9073fb0",
   "kind": "suggestion",
-  "last_message_id": "1582060938704461904",
+  "last_message_id": "1583127009838629056",
   "last_player_message_at": "2026-12-14T15:45:21Z",
   "messages": [
     {
@@ -18,6 +18,18 @@
       "staff": false,
       "supporter": false,
       "text": "dont get me wrong the ingame chat works great but discord makes it alot easier to communicate between roles and ranks so it would be nice for alliances to link there discord server for any IA and FA reasons."
+    },
+    {
+      "at": "2026-12-17T14:21:32Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1583127009838629056",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@1455068968401375403> thanks, an alliance discord link is a nice idea for diplomacy. not built yet, i'll keep it on the list and look at it when there's room."
     }
   ],
   "status": "new",

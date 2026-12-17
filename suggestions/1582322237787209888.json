@@ -4,7 +4,7 @@
   "delivered_at": "2026-12-17T14:21:32Z",
   "delivered_nonce": "957a1f34f32349c8a5ff10ca6ba2117e",
   "kind": "suggestion",
-  "last_message_id": "1582322237787209888",
+  "last_message_id": "1583127019439259781",
   "last_player_message_at": "2026-12-15T09:03:39Z",
   "messages": [
     {
@@ -18,6 +18,18 @@
       "staff": false,
       "supporter": false,
       "text": "Maybe add separate filters to the main leaderboard, so you can filter out nation in your war range/ on truce\nAnd a easier way to tell if you have a truce with someone so you cant declare on them"
+    },
+    {
+      "at": "2026-12-17T14:21:34Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1583127019439259781",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@656151892107198468> good one, a filter for nations in your war range and a clearer truce marker would save a lot of clicking. noted, i'll look at how to do it on the leaderboard in a way that works on phones."
     }
   ],
   "status": "new",

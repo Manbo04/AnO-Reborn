@@ -1,6 +1,6 @@
 {
   "channel_id": "1448838656730071117",
-  "last_message_id": "1582967798844497941",
+  "last_message_id": "1583156798096015473",
   "messages": [
     {
       "at": "2026-12-04T03:22:28Z",
@@ -437,6 +437,18 @@
       "staff": false,
       "supporter": false,
       "text": "If you are interested in joining or starting diplomatic ties with CORE join the server!\nhttps://discord.gg/BYzDEUZwKV"
+    },
+    {
+      "at": "2026-12-17T16:19:54Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1583156798096015473",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@&1554905946835394572>  if anyone wants any bauxite or  lumber i would be happy to make a trade deal"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "delivered_at": "2026-12-17T14:21:25Z",
   "delivered_nonce": "69f4cd4041924aefa81df42bf7a88034",
   "kind": "suggestion",
-  "last_message_id": "1582900939877257318",
+  "last_message_id": "1583126989387341905",
   "last_player_message_at": "2026-12-16T23:23:12Z",
   "messages": [
     {
@@ -181,6 +181,18 @@
       "staff": false,
       "supporter": false,
       "text": "Good suggestion\n\nIf you are sanctioned, or your guild is sanctioned.. it makes it virtually impossible to grow in the game. Like Ive been waiting on copper for a week via market, and nothing"
+    },
+    {
+      "at": "2026-12-17T14:21:27Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1583126989387341905",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@249007223454433292> thanks for the extra detail on being sanctioned. the biome lock-in is real and it needs a simulation before any change so the market doesn't break. it's still on the list, nothing is promised yet."
     }
   ],
   "poll_message_id": "1560691736928456726",

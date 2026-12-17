@@ -4,7 +4,7 @@
   "delivered_at": "2026-12-17T14:21:27Z",
   "delivered_nonce": "2e3f9ced28674c7d8f85bded686c718c",
   "kind": "suggestion",
-  "last_message_id": "1581725026783068233",
+  "last_message_id": "1583126999583555769",
   "last_player_message_at": "2026-12-13T17:30:33Z",
   "messages": [
     {
@@ -54,6 +54,18 @@
       "staff": false,
       "supporter": false,
       "text": "Hmm... My military is eating up a ton of rations. And farms need (a significant amount of) workers which I'd rather allocate for steel mills. (I still think its weird and imbalanced that only certain buildings need workers while others dont). An option for me to spam food is fisheries which dont need workers.\n\nDefinitely needs balancing, but I'm just pointing out it has other factors that need to be looked at as well."
+    },
+    {
+      "at": "2026-12-17T14:21:29Z",
+      "attachments": [],
+      "author": "Affairs and Order",
+      "author_id": "1447272377896669236",
+      "bot": true,
+      "id": "1583126999583555769",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "<@1455068968401375403> thanks all, this is useful, especially the point about farms needing workers and the military eating rations. farm output vs ration use is on the list to check against real numbers before anything changes. nothing is decided, and no change will go out without being tested first."
     }
   ],
   "status": "new",
