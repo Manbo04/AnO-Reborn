@@ -1,6 +1,6 @@
 {
   "channel_id": "1448838656730071117",
-  "last_message_id": "1582029391276286024",
+  "last_message_id": "1582967798844497941",
   "messages": [
     {
       "at": "2026-12-04T03:22:28Z",
@@ -425,6 +425,18 @@
       "staff": false,
       "supporter": false,
       "text": "<@1455068968401375403> dms"
+    },
+    {
+      "at": "2026-12-17T03:48:53Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1582967798844497941",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "If you are interested in joining or starting diplomatic ties with CORE join the server!\nhttps://discord.gg/BYzDEUZwKV"
     }
   ]
 }
