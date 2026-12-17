@@ -1,6 +1,6 @@
 {
   "channel_id": "1554909416384626780",
-  "last_message_id": "1582808735359963147",
+  "last_message_id": "1582862223712190682",
   "messages": [
     {
       "at": "2026-12-06T17:13:41Z",
@@ -831,6 +831,30 @@
       "staff": false,
       "supporter": false,
       "text": "**What’s really happening**\n\n- Consumer‑goods (CG) are only “used” by citizens if a province can **reach** them with retail capacity. \n- Each retail building supplies a fixed number of people (Food Bank 250 k, Gas Station 1 M, Distribution Center 1.5 M, General Store 2.5 M, Mall 5 M). \n- The province’s own retail capacity is applied **full‑effect**. Any spare capacity can be shipped to other provinces, but **shipped goods only count at 50 %** (the rest is lost in transport) because the grace period ended on 4 Oct 2026. \n\nSo even if you are producing more CG than the total demand, a province that has **no retail building or not enough capacity** will show “citizens have none”.\n\n**Why you still see “none”**\n\n1. **Missing or insufficient retail capacity in the province** \n - If the province has no Food Bank, Distribution Center, Gas Station, General Store or Mall, it relies on shipped goods → only 50 % of the shipped amount is counted. \n - If you have a retail building but its capacity is lower than the province’s population, the shortfall is treated as “undersupplied” and the tax bonus is reduced proportionally (often to 0 %). \n\n2. **Grace period is over** \n - Until 4 Oct 2026 shipped goods counted at 100 %. After that date they count at **0.5** efficiency, so you need **local capacity** to get the full benefit. \n\n3. **Goods are still being taken from the national stockpile** \n - Shipped goods still consume the full amount from your stockpile, even though only half counts for the province. If you run low on CG overall, the province will appear empty despite production. \n\n**What to fix**\n\n- **Place at least one retail building in every province** (a Distribution Center is cheap and gives 1.5 M capacity). \n- Make sure the total capacity in a province ≥ its population (use the table above to calculate). \n- Check the province page – it will tell you whether the province is"
+    },
+    {
+      "at": "2026-12-16T20:49:17Z",
+      "attachments": [],
+      "author": "Republic Of Germany",
+      "author_id": "1455068968401375403",
+      "bot": false,
+      "id": "1582862204842016821",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "what factories consume steel?"
+    },
+    {
+      "at": "2026-12-16T20:49:22Z",
+      "attachments": [],
+      "author": "AnO Wiki Bot",
+      "author_id": "1551203612099874817",
+      "bot": true,
+      "id": "1582862223712190682",
+      "reply_to": "1582862204842016821",
+      "staff": false,
+      "supporter": false,
+      "text": "**Factories that use steel as an input**\n\n- **Component Factories** – need 40 kg of steel (plus copper and aluminium) to make components. \n- **Machinery Works** – need 30 kg of steel (plus components) to produce machinery. \n- **Vehicle Works** – need 40 kg of steel (plus aluminium and electronics) to build vehicles. \n- **Automotive Plants** – need 40 kg of steel (plus aluminium and components) to produce consumer‑goods automobiles. \n\nThese are the only factory types that list steel among their required resources."
     }
   ]
 }

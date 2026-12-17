@@ -3,8 +3,8 @@
   "ballot_id": "2026-10-16",
   "created_at": "2026-10-15T08:49:02Z",
   "kind": "suggestion",
-  "last_message_id": "1580757944679669882",
-  "last_player_message_at": "2026-11-19T13:30:50Z",
+  "last_message_id": "1582900939877257318",
+  "last_player_message_at": "2026-12-16T23:23:12Z",
   "messages": [
     {
       "at": "2026-10-15T08:49:02Z",
@@ -167,6 +167,18 @@
       "staff": false,
       "supporter": false,
       "text": "update on biomes: checked it against the game, and the lock-in is real (for example only boreal forest can make steel from its own mines). it isn't changed yet, it needs a proper simulation first so we don't break the market doing it."
+    },
+    {
+      "at": "2026-12-16T23:23:12Z",
+      "attachments": [],
+      "author": "yokalli2",
+      "author_id": "1293339805454700645",
+      "bot": false,
+      "id": "1582900939877257318",
+      "reply_to": null,
+      "staff": false,
+      "supporter": false,
+      "text": "Good suggestion\n\nIf you are sanctioned, or your guild is sanctioned.. it makes it virtually impossible to grow in the game. Like Ive been waiting on copper for a week via market, and nothing"
     }
   ],
   "poll_message_id": "1560691736928456726",
