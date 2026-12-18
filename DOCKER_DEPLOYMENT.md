@@ -20,6 +20,8 @@ docker-compose up -d
 ```
 
 3. **Initialize database** (first time only):
+> **Destructive.** `init_db_railway.py` drops and recreates every core table. It refuses to run if `users` already has rows (set `ANO_ALLOW_DESTRUCTIVE_INIT=yes-delete-all-game-data` only to wipe on purpose). To change an existing database use `scripts/apply_all_pending_migrations.py`.
+
 ```bash
 docker-compose exec web python3 init_db_railway.py
 ```
@@ -76,6 +78,8 @@ railway variable add DISCORD_REDIRECT_URI=https://your-domain.com/callback
 ### Post-Deployment
 
 1. **Initialize database**:
+> **Destructive.** `init_db_railway.py` drops and recreates every core table. It refuses to run if `users` already has rows (set `ANO_ALLOW_DESTRUCTIVE_INIT=yes-delete-all-game-data` only to wipe on purpose). To change an existing database use `scripts/apply_all_pending_migrations.py`.
+
 ```bash
 railway run python3 init_db_railway.py
 ```
