@@ -3150,6 +3150,10 @@ from database import get_request_cursor
 # A short shared cache collapses all those polls into one DB round-trip
 # per window regardless of player count.
 @bp.route("/api/global_events", methods=["GET"])
+# The ticker polls once a minute per open tab (60/hour), which the 50/hour default
+# limit turned into ~900 HTTP 429s a day. A route limit replaces the default, so
+# keep a cap (five tabs worth) rather than none.
+@limiter.limit("300 per hour")
 @cache_response(ttl_seconds=45, public=True)
 def get_global_events():
     events = [
