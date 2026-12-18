@@ -5769,7 +5769,7 @@ html.page-tutorial .resourcedivcontent {
     --shadow-card-hover: 0 4px 20px rgba(0, 0, 0, 0.4);
 
     /* Glass redesign (2026-08-30 UI port) — see .theme-light for token notes. */
-    --game-glass-bg: rgba(22, 26, 34, 0.32);
+    --game-glass-bg: rgba(22, 26, 34, 0.62);
     --game-glass-bg-strong: rgba(22, 26, 34, 0.62);
     --game-glass-border: rgba(255, 255, 255, 0.14);
     --game-text-faint: #657289;
@@ -7820,6 +7820,13 @@ html[data-bg-images="off"] [class*="game-glass"] {
 }
 
 
+
+/* Dan90 2026-11-16: secondary text on glass panels over the scenic background was a dim grey next to bright
+   headings and hard to read. One readable colour in the dark theme. */
+.theme-dark .game-panel .game-setting-desc,
+.theme-dark .game-panel p.templatecontentpleft {
+    color: rgba(224, 228, 234, 0.92);
+}
 
 
 /* --- static/css/game-shell.css --- */
@@ -10464,6 +10471,8 @@ body.game-reduced-motion .province-map-node-pin::after {
 @keyframes drawer-down {
     from { transform: translateY(-100%); }
 }
+
+.game-reduced-motion .game-resource-drawer { animation: none; }
 
 .province-view-nudge {
     display: flex;
@@ -17946,7 +17955,7 @@ body.nation-forge-theme {
     --tableOne: var(--foreground);
     --tableTwo: var(--foregroundTwo);
 
-    --game-glass-bg: rgba(30, 8, 3, 0.55);
+    --game-glass-bg: rgba(30, 8, 3, 0.74);
     --game-glass-bg-strong: rgba(30, 8, 3, 0.84);
     --game-glass-border: rgba(255, 140, 43, 0.35);
 
@@ -18406,7 +18415,7 @@ body.nation-imperial-theme {
     --tableOne: var(--foreground);
     --tableTwo: var(--foregroundTwo);
 
-    --game-glass-bg: rgba(18, 14, 8, 0.55);
+    --game-glass-bg: rgba(18, 14, 8, 0.74);
     --game-glass-bg-strong: rgba(18, 14, 8, 0.86);
     --game-glass-border: rgba(212, 175, 55, 0.4);
 
@@ -18567,7 +18576,7 @@ body.nation-frost-theme {
     --tableOne: var(--foreground);
     --tableTwo: var(--foregroundTwo);
 
-    --game-glass-bg: rgba(8, 14, 34, 0.55);
+    --game-glass-bg: rgba(8, 14, 34, 0.74);
     --game-glass-bg-strong: rgba(8, 14, 34, 0.84);
     --game-glass-border: rgba(58, 82, 168, 0.45);
 
@@ -18711,7 +18720,7 @@ body.nation-nebula-theme {
     --tableOne: var(--foreground);
     --tableTwo: var(--foregroundTwo);
 
-    --game-glass-bg: rgba(8, 11, 30, 0.6);
+    --game-glass-bg: rgba(8, 11, 30, 0.76);
     --game-glass-bg-strong: rgba(8, 11, 30, 0.86);
     --game-glass-border: rgba(111, 195, 230, 0.3);
 

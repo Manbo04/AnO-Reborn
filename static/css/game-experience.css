@@ -1159,6 +1159,8 @@ body.game-reduced-motion .province-map-node-pin::after {
     from { transform: translateY(-100%); }
 }
 
+.game-reduced-motion .game-resource-drawer { animation: none; }
+
 .province-view-nudge {
     display: flex;
     align-items: center;
