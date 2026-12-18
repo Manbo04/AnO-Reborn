@@ -26,7 +26,7 @@
         {% if o.currency_id %}<span class="mb-orig" title="{{ o.price | commas }} {{ o.currency_label }} each">{{ o.price | commas }} {{ o.currency_label }} each</span>{% endif %}
     </div>
     {% if o.mine %}
-    <form method="POST" action="/delete_offer/{{ o.offer_id }}" class="mb-trade" onsubmit="return confirm('Cancel this offer? The escrowed {{ 'resources' if o.type == 'sell' else 'payment' }} is refunded.');">
+    <form method="POST" action="/delete_offer/{{ o.offer_id }}" class="mb-trade" onsubmit="return confirm({{ ('Cancel this offer? The escrowed ' ~ ('resources' if o.type == 'sell' else 'payment') ~ ' is refunded.')|tojson|forceescape }});">
         <button type="submit" class="game-btn game-btn-sm">Cancel offer</button>
     </form>
     {% else %}
