@@ -1050,3 +1050,23 @@ All three are behind new flags created OFF by migration; with a flag off behavio
 - War guide, Wars page and attack screen text follow the flags. Rows in docs/ECONOMY_CHANGELOG.md. Tests: tests/test_sweep_balance_flags.py.
 - Open for Dede: air as the ICBM AP pool; with slow reparations Raze wars no longer plunder less than others.
 
+
+### Session: 2026-12-18 (Homelab auto-deploy, full code sweep, verify-ano, fix PRs)
+
+**Task**: Move-in review of the vivobook production stack, make merges to `master` deploy automatically, run a repo-wide review (architecture, slop, strict code quality, oxlint applicability), and fix what it found.
+
+**What Was Done**:
+- **Auto-deploy** (on the vivobook, not in the repo): `~/ano-prod/auto-update.sh` rewritten and scheduled by `ano-auto-update.timer` (every 5 min). It deploys a new `master` sha only when GitHub reports both `prod-shaped` and `lint-and-test` green, records failures in `.failed`, and `deploy.sh` now uses `--profile bot` so the Discord bot container is updated too. **Merging to master now deploys within minutes.** Originals kept as `*.orig`.
+- **Sweep**: eight reviewers over ~94k lines of Python produced 172 findings (`SWEEP-REPORT.md` in `~/ano-sweep`). Baseline CI before any change: 1270 passed, 753 skipped. `migrate-oxlint-config` was judged not applicable (the preset targets TypeScript; the repo has ~485 lines of it).
+- **verify-ano skill** (PR #352): launches an isolated instance, drives a real player journey, captures evidence, compares runs.
+- **Fix PRs**, each proven before/after with the real app: #353 XSS (OAuth callback `?error=` reflection, names in inline `confirm()` handlers, map `innerHTML`); #354 bot spawn `INTEGER` overflow (hourly failure in production, also zeroed everyone's spawn budget); #355 `/api/global_events` 429s (60 polls/h vs a 50/h default); #357 worker recycle stall (~105 s of downtime every 2-3 h, stuck request thread at interpreter shutdown, `worker_exit` hook); #358 coalition bugs P3-F1/F3/F4; #359 guard rails on `init_db_railway.py` and the MCP server; #360 untrack `node_modules`/`.DS_Store`/backups (5,462 -> 1,651 files).
+
+**Decisions / things learned**:
+- Do NOT run 2 gunicorn workers: `start_production.sh` documents that Socket.IO long-polling breaks (chat "Invalid session").
+- `ensure_schema()` in `app_core/bots/service.py` is `CREATE TABLE IF NOT EXISTS`, so column type changes need a migration.
+- The first Socket.IO/long-poll thread that never finishes is not yet identified; the `worker_exit` hook makes it harmless but does not find it. After deploy, `WORKER TIMEOUT` should disappear from the web log.
+- `users.id` is around 69.7 million partly because failed bot spawns burned sequence values before #354.
+
+**Left for Dede** (rules or money, not changed): P3-F2 (bank trusted roles raise their own balance), P3-F5 (account deletion with a sole coalition leader), P3-F6, the policy-switch refund exploit and other Tier 3 balance items in the sweep report; Discord bot admin commands are not limited to the home guild (P6-F1); CLAUDE.md says the MCP server works but 4 of 8 tools query tables that do not exist; whether to delete the v1 templates now that production sets `THEME_V2_PAGES` for 26 pages.
+
+**Not done**: offsite backup, uptime alert, memory pressure (about 400 MB free, swap in use), extending verify-ano to market offers and wars.
