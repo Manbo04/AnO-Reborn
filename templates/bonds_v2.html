@@ -89,7 +89,7 @@
                             <button type="submit" class="game-btn game-btn-ghost game-btn-sm"><span class="material-icons-outlined">close</span>Cancel</button>
                         </form>
                         {% else %}
-                        <form action="/bonds/{{ b[0] }}/fund" method="post" onsubmit="return confirm('Invest ${{ '{:,.0f}'.format(b[3]) }} in {{ b[2] | e }}\'s bond? You earn ${{ '{:,.0f}'.format(b[3] * b[4]) }} a day for {{ b[5] }} days and get the principal back at maturity. It can\'t be cashed out early.');">
+                        <form action="/bonds/{{ b[0] }}/fund" method="post" onsubmit="return confirm({{ ('Invest $' ~ ('{:,.0f}'.format(b[3])) ~ ' in ' ~ (b[2]) ~ '\'s bond? You earn $' ~ ('{:,.0f}'.format(b[3] * b[4])) ~ ' a day for ' ~ (b[5]) ~ ' days and get the principal back at maturity. It can\'t be cashed out early.')|tojson|forceescape }});">
                             <button type="submit" class="game-btn game-btn-primary game-btn-sm"{% if status.gold < b[3] %} disabled title="You need ${{ '{:,.0f}'.format(b[3]) }} in your treasury"{% endif %}>Invest</button>
                         </form>
                         {% endif %}

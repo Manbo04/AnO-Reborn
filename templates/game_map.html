@@ -846,7 +846,7 @@ function openPanel(province) {
             ? myNeighbors.map(p => `
                 <button class="gm-btn" style="margin-bottom:4px;width:100%;text-align:left;font-size:0.75rem;"
                     onclick="selectMoveTarget(${p.id})">
-                    ${p.name} (${formatNum(p.deployed_soldiers || 0)} troops)
+                    ${escHtml(p.name)} (${formatNum(p.deployed_soldiers || 0)} troops)
                 </button>`).join('')
             : '<span style="color:#555;font-size:0.75rem;">No adjacent own provinces</span>';
 
@@ -886,7 +886,7 @@ function populateAttackSources(targetProvince) {
     noAtk.style.display  = 'none';
 
     selEl.innerHTML = '<option value="">— Select attack origin —</option>' +
-        sources.map(p => `<option value="${p.id}">${p.name} (${formatNum(p.deployed_soldiers)} troops)</option>`).join('');
+        sources.map(p => `<option value="${p.id}">${escHtml(p.name)} (${formatNum(p.deployed_soldiers)} troops)</option>`).join('');
 
     selEl.onchange = () => updateAttackOdds(targetProvince);
     document.getElementById('atk-def-troops').textContent = formatNum(targetProvince.deployed_soldiers || 0);
@@ -1012,7 +1012,7 @@ function renderCombatLog(log) {
         const verb = e.result === 'attacker_won' ? 'captured' : 'repelled from';
         const ts   = e.occurred_at ? new Date(e.occurred_at).toLocaleString() : '';
         return `<div class="log-entry">
-            <span class="${cls}">${e.attacker}</span> ${verb} <strong>${e.province}</strong>
+            <span class="${cls}">${escHtml(e.attacker)}</span> ${verb} <strong>${escHtml(e.province)}</strong>
             (${formatNum(e.attacker_soldiers)} vs ${formatNum(e.defender_soldiers)})
             <span class="log-time"> · ${ts}</span>
         </div>`;
@@ -1111,7 +1111,7 @@ function hexHTML(p) {
 }
 
 function escHtml(s) {
-    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
 function onHexClick(id) {

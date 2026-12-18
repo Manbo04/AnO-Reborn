@@ -58,7 +58,7 @@
                     <div class="ec-cell"><span class="ec-k">Provinces</span><span class="ec-v">{{ m.provinces }}</span></div>
                     <div class="ec-act">
                         {% if u.is_founder and m.id != u.founder_id %}
-                        <form action="/currency_unions/{{ u.id }}/kick/{{ m.id }}" method="post" onsubmit="return confirm('Remove {{ m.username | e }} from the union?')">
+                        <form action="/currency_unions/{{ u.id }}/kick/{{ m.id }}" method="post" onsubmit="return confirm({{ ('Remove ' ~ (m.username) ~ ' from the union?')|tojson|forceescape }})">
                             <button type="submit" class="game-btn game-btn-ghost game-btn-sm"><span class="material-icons-outlined">person_remove</span>Remove</button>
                         </form>
                         {% endif %}
@@ -91,7 +91,7 @@
                 {% endif %}
                 <div class="ec-body">
                     <p class="ec-faint" style="margin: 0 0 8px; font-size: .82rem;">If the founder leaves, the longest-standing member takes over. If the last member leaves, the union is dissolved.</p>
-                    <form action="/currency_unions/leave" method="post" onsubmit="return confirm('Leave the {{ u.name | e }}?')">
+                    <form action="/currency_unions/leave" method="post" onsubmit="return confirm({{ ('Leave the ' ~ (u.name) ~ '?')|tojson|forceescape }})">
                         <button type="submit" class="game-btn game-btn-ghost game-btn-sm" style="color: var(--danger);"><span class="material-icons-outlined">logout</span>Leave union</button>
                     </form>
                 </div>
