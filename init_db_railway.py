@@ -3,10 +3,27 @@
 Database initialization script for Railway deployment.
 Run this with: railway run python init_db_railway.py
 Or set DATABASE_URL and run directly: python init_db_railway.py
+
+DESTRUCTIVE: every core table is dropped with CASCADE and recreated. It therefore only
+runs against an empty database (no rows in users) unless ANO_ALLOW_DESTRUCTIVE_INIT is
+set to the confirmation value printed when it refuses.
 """
 
 import psycopg2
 import os
+
+
+ALLOW_DESTRUCTIVE_ENV = "ANO_ALLOW_DESTRUCTIVE_INIT"
+ALLOW_DESTRUCTIVE_VALUE = "yes-delete-all-game-data"
+
+
+def _has_game_data(db):
+    """True if a users table exists and has at least one row."""
+    db.execute("SELECT to_regclass('public.users')")
+    if db.fetchone()[0] is None:
+        return False
+    db.execute("SELECT EXISTS (SELECT 1 FROM users)")
+    return bool(db.fetchone()[0])
 
 
 def create_database():
@@ -20,6 +37,16 @@ def create_database():
 
     connection = psycopg2.connect(database_url)
     db = connection.cursor()
+
+    if _has_game_data(db) and os.getenv(ALLOW_DESTRUCTIVE_ENV) != ALLOW_DESTRUCTIVE_VALUE:
+        print("REFUSING: this database already has game data (rows in users).")
+        print("This script runs DROP TABLE ... CASCADE on every core table and would destroy it.")
+        print("Use scripts/apply_all_pending_migrations.py to change an existing database.")
+        print(
+            f"To wipe it deliberately: {ALLOW_DESTRUCTIVE_ENV}={ALLOW_DESTRUCTIVE_VALUE}"
+        )
+        connection.close()
+        return False
 
     tables = [
         "coalitions",
