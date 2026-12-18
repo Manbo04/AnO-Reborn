@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <title>{% block seo_title %}{% block title %}{% endblock %} | Affairs and Order · MMO Nation Game{% endblock %}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
@@ -133,7 +133,7 @@
          no-op on desktop. -->
     <script defer src="{{ url_for('static', filename='touch-gestures.js') }}?v=2"></script>
     {% if FEATURE_GAME_SHELL and session.get('user_id') %}
-    <script defer src="{{ url_for('static', filename='game-shell.js') }}?v=8"></script>
+    <script defer src="{{ url_for('static', filename='game-shell.js') }}?v=9"></script>
     <script defer src="{{ url_for('static', filename='js/stay-in-place.js') }}?v=2"></script>
     <script defer src="{{ url_for('static', filename='onboarding.js') }}?v=2"></script>
     {% endif %}

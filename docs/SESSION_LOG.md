@@ -1050,3 +1050,11 @@ All three are behind new flags created OFF by migration; with a flag off behavio
 - War guide, Wars page and attack screen text follow the flags. Rows in docs/ECONOMY_CHANGELOG.md. Tests: tests/test_sweep_balance_flags.py.
 - Open for Dede: air as the ICBM AP pool; with slow reparations Raze wars no longer plunder less than others.
 
+
+## 2026-12-18 — UI sweep: landing, login, shared shell, hub
+
+- Active checkout: `/home/Dede/ano-sweep/AnO-Reborn`, branch `ui-deslop-entry-shell`; the older `/home/Dede/ano-realm/AnO-Reborn` has separate uncommitted game-balance work. Do not deploy from this checkout or touch production DB/containers.
+- Landing: remove image-preload gating, skip the intro on repeat visits and reduced-motion preference, shorten first-visit reveal, respect reduced motion in text/parallax/canvas/counters, remove the auto Discord modal, improve CTA contrast, raise small functional labels, and fit headline/body copy at 320–390px.
+- Shared shell: permit pinch zoom, give the resource drawer dialog semantics, inert the background, trap focus, support Escape and return focus; label HUD values and hub chat controls. Cache-bust `game-shell.js` and regenerate bundled CSS.
+- Verification: Jinja landing rendered in an isolated read-only preview container; headless Chrome checked 320, 390, 768, 1024, 1440px widths. Login and resource drawers were exercised for focus entry, Tab wrap, Escape, close state, and focus restoration. Reduced-motion mode skips the intro and removes animation. `node --check` passed for landing and shell JS; `git diff --check` passed; Impeccable detector reported 0 errors and 0 text/motion findings among 24 total heuristic findings.
+- Scope: entry/login, shared HUD, and hub controls; feature-specific game pages were not individually audited. No account login, DB operation, production mutation, deploy, commit, or push was performed.
