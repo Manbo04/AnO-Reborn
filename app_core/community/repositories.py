@@ -179,3 +179,43 @@ def delete_reply(reply_id, requester_id, is_admin):
             return False
         db.execute("DELETE FROM forum_replies WHERE id=%s", (reply_id,))
     return True
+
+
+def public_discussion_feed(publisher):
+    """Bounded public context, with no account identifiers."""
+    with get_request_cursor() as db:
+        db.execute("""
+            SELECT t.id, t.title, t.body, t.author_id=%s, t.created_at,
+                   r.id, r.content, r.author_id=%s, r.created_at
+            FROM (SELECT * FROM forum_threads
+                  ORDER BY last_activity_at DESC, id DESC LIMIT 25) t
+            LEFT JOIN LATERAL (
+                SELECT id, content, author_id, created_at FROM forum_replies
+                WHERE thread_id=t.id ORDER BY id DESC LIMIT 12
+            ) r ON true
+            ORDER BY t.last_activity_at DESC, t.id DESC, r.id
+        """, (publisher, publisher))
+        feed = {}
+        for tid, title, body, own, created, rid, content, team, stamp in db.fetchall():
+            if tid not in feed:
+                feed[tid] = [dict(id="0", speaker="team" if own else "player",
+                                  text=title + " — " + body[:800], ts=created.timestamp())]
+            if rid:
+                feed[tid].append(dict(id=str(rid), speaker="team" if team else "player",
+                                      text=content[:800], ts=stamp.timestamp()))
+        return feed
+
+
+def reply_to_latest(thread_id, expected, publisher, text):
+    """Serialize bot retries on the thread until request commit."""
+    with get_request_cursor() as db:
+        db.execute("SELECT author_id FROM forum_threads WHERE id=%s FOR UPDATE", (thread_id,))
+        thread = db.fetchone()
+        if not thread:
+            return None
+        db.execute("SELECT id, author_id FROM forum_replies WHERE thread_id=%s ORDER BY id DESC LIMIT 1",
+                   (thread_id,))
+        rid, author = db.fetchone() or (0, thread[0])
+        if rid != expected or author == publisher:
+            return None
+        return create_reply(thread_id, publisher, text)

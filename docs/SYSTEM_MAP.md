@@ -225,6 +225,7 @@ Tables no static query touches (dynamic SQL, scripts, or dead): `coalition_membe
 | `/api/admin/run_migration` | GET | `app_core.world_map.routes:run_migration_backdoor` |
 | `/api/bot/coalition_bank_summary` | GET | `bot_api:bot_coalition_bank_summary` |
 | `/api/bot/devlog` | POST | `bot_api:bot_post_devlog` |
+| `/api/bot/discussions` | GET,POST | `bot_api:bot_public_discussions` |
 | `/api/bot/embed_version` | GET | `bot_api:bot_embed_version` |
 | `/api/bot/health` | GET | `bot_api:bot_health` |
 | `/api/bot/heuristics/sync` | POST | `bot_api:bot_heuristics_sync` |

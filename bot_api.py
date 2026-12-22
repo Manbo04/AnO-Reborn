@@ -1312,3 +1312,35 @@ def register_bot_api_routes(app_instance):
   app_instance.register_blueprint(bp)
 
 from app_core.economy import ledger
+
+
+@bp.route("/api/bot/discussions", methods=["GET", "POST"])
+def bot_public_discussions():
+    """Only public Global Discussions. No login, account lookup or author selection."""
+    import re
+    from app_core.community.repositories import public_discussion_feed, reply_to_latest
+
+    if not os.getenv("BOT_API_SECRET", "").strip():
+        return jsonify(error="Disabled"), 503
+    err = _require_bot_secret()
+    if err:
+        return err
+    publisher = int(os.getenv("DEVLOG_AUTHOR_USER_ID", "1"))
+    if request.method == "GET":
+        response = jsonify(public_discussion_feed(publisher))
+        response.headers["Cache-Control"] = "private, no-store"
+        return response
+
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict) or set(data) != {"thread", "latest", "reply"}:
+        return jsonify(error="Invalid fields"), 400
+    tid, expected, text = data["thread"], data["latest"], data["reply"]
+    if (type(tid) is not int or not 0 < tid < 2**63 or
+            type(expected) is not int or not 0 <= expected < 2**63 or
+            not isinstance(text, str) or not 1 <= len(text.strip()) <= 480 or
+            re.search(r"[@<>\x00-\x1f]|https?:|www\.|discord\.gg|\b\w+\.(com|org|io|net)\b", text, re.I)):
+        return jsonify(error="Invalid reply"), 400
+    result = reply_to_latest(tid, expected, publisher, "Affairs and Order team (automated) — " + text.strip())
+    if not result:
+        return jsonify(error="Discussion changed"), 409
+    return jsonify(id=str(result["id"])), 201
