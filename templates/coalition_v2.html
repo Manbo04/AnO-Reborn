@@ -1016,7 +1016,7 @@ button, .templatedivbutton, .loginsignupinput, .templateselect, .templatetextare
                             <td>{{ treaty_description }}</td>
                             <td>
                                 <form method="POST">
-                                    <button type="submit" formaction="/break_treaty/{{ id }}" onclick="return confirm('Break treaty with {{ col_name }}? This may have diplomatic consequences!')"><span class="material-icons iconred">remove_circle_outline</span></button>
+                                    <button type="submit" formaction="/break_treaty/{{ id }}" onclick="return confirm({{ ('Break treaty with ' ~ (col_name) ~ '? This may have diplomatic consequences!')|tojson|forceescape }})"><span class="material-icons iconred">remove_circle_outline</span></button>
                                 </form>
                             </td>
                         </tr>
@@ -1214,7 +1214,7 @@ button, .templatedivbutton, .loginsignupinput, .templateselect, .templatetextare
                                     {% if user_role in ["leader", "deputy_leader", "foreign_ambassador"] %}
                                     <form method="POST" action="/coalition/{{ target_id }}/lift_embargo" style="display:inline;">
                                         {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
-                                        <button type="submit" class="templatedivbutton" onclick="return confirm('Lift embargo on {{ target_name }}?');">
+                                        <button type="submit" class="templatedivbutton" onclick="return confirm({{ ('Lift embargo on ' ~ (target_name) ~ '?')|tojson|forceescape }});">
                                             <span class="material-icons-outlined" style="font-size:1.1em;vertical-align:middle;">lock_open</span> Lift
                                         </button>
                                     </form>
@@ -1278,7 +1278,7 @@ button, .templatedivbutton, .loginsignupinput, .templateselect, .templatetextare
                 {% if viewer_is_leader %}
                 <form method="POST" action="/coalition/{{ colId }}/lift_embargo">
                     {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
-                    <button type="submit" class="templatedivbutton templatecenteredbutton" onclick="return confirm('Lift embargo on {{ name }}? All trade between members will be re-enabled.');">
+                    <button type="submit" class="templatedivbutton templatecenteredbutton" onclick="return confirm({{ ('Lift embargo on ' ~ (name) ~ '? All trade between members will be re-enabled.')|tojson|forceescape }});">
                         <span class="material-icons-outlined">lock_open</span> Lift Embargo
                     </button>
                 </form>
@@ -1290,7 +1290,7 @@ button, .templatedivbutton, .loginsignupinput, .templateselect, .templatetextare
                 {% if viewer_is_leader %}
                 <form method="POST" action="/coalition/{{ colId }}/embargo">
                     {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
-                    <button type="submit" class="templatedivbutton templatecenteredbutton redactionbutton" onclick="return confirm('Place a trade embargo on {{ name }}? All members of both coalitions will be blocked from trading.');">
+                    <button type="submit" class="templatedivbutton templatecenteredbutton redactionbutton" onclick="return confirm({{ ('Place a trade embargo on ' ~ (name) ~ '? All members of both coalitions will be blocked from trading.')|tojson|forceescape }});">
                         <span class="material-icons-outlined">block</span> Embargo This Coalition
                     </button>
                 </form>

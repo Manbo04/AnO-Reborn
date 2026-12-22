@@ -421,7 +421,9 @@ def callback():
     from database import get_request_cursor
 
     if request.values.get("error"):
-        return request.values["error"]
+        # Never echo the query string back: it is attacker-controlled HTML.
+        flash("Discord login was cancelled or failed. Please try again.")
+        return redirect("/login")
 
     # Create an OAuth session using the stored state. The state MUST come
     # from this browser's own session (set in discord()) — trusting a

@@ -313,7 +313,7 @@
                     <td>
                         <form method="POST" action="/embargo/{{ embargoed_id }}/remove">
                             <input type="hidden" name="redirect_to" value="my_offers" />
-                            <button type="submit" class="material-icons iconred" onclick="return confirm('Remove embargo on {{ username }}?')">
+                            <button type="submit" class="material-icons iconred" onclick="return confirm({{ ('Remove embargo on ' ~ (username) ~ '?')|tojson|forceescape }})">
                                 remove_circle_outline
                             </button>
                         </form>
