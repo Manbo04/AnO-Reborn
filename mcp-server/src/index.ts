@@ -12,6 +12,12 @@ import pg from "pg";
 
 const { Pool } = pg;
 
+// Columns of "users" that are fine to put in front of an LLM and its transcript. Never
+// SELECT * from users: the row also holds the password hash, recovery key, TOTP secret,
+// verification token, email and Discord id.
+const NATION_PUBLIC_COLUMNS =
+  "id, username, date, description, flag, motto, leader_name, currency_name, ruling_party, last_active, join_number";
+
 // Database connection (uses environment variable)
 const pool = new Pool({
   connectionString: process.env.DATABASE_PUBLIC_URL || process.env.DATABASE_URL,
@@ -159,8 +165,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         // runtime on every call (not caught earlier since this server isn't
         // part of the deployed services).
         const query = isNaN(Number(identifier))
-          ? `SELECT * FROM users WHERE LOWER(username) = LOWER($1) LIMIT 1`
-          : `SELECT * FROM users WHERE id = $1 LIMIT 1`;
+          ? `SELECT ${NATION_PUBLIC_COLUMNS} FROM users WHERE LOWER(username) = LOWER($1) LIMIT 1`
+          : `SELECT ${NATION_PUBLIC_COLUMNS} FROM users WHERE id = $1 LIMIT 1`;
         const result = await pool.query(query, [identifier]);
         return {
           content: [
@@ -212,15 +218,28 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         // multi-statement strings outright. This closes the stacked-query
         // bypass of the "SELECT only" check above (e.g. "select 1; drop
         // table x;" would otherwise execute both statements).
-        const result = await pool.query(query, []);
-        return {
-          content: [
-            {
-              type: "text",
-              text: JSON.stringify(result.rows, null, 2),
-            },
-          ],
-        };
+        // The prefix check above is not a security boundary ("select nextval(...)",
+        // "select * into t from users" and "select pg_sleep(1e6)" all pass it). Run the
+        // query in a read-only transaction with timeouts so writes are refused by
+        // Postgres itself. Point DATABASE_URL at a SELECT-only role as well.
+        const client = await pool.connect();
+        try {
+          await client.query("BEGIN READ ONLY");
+          await client.query("SET LOCAL statement_timeout = '10s'");
+          await client.query("SET LOCAL lock_timeout = '2s'");
+          const result = await client.query(query, []);
+          return {
+            content: [
+              {
+                type: "text",
+                text: JSON.stringify(result.rows, null, 2),
+              },
+            ],
+          };
+        } finally {
+          await client.query("ROLLBACK").catch(() => undefined);
+          client.release();
+        }
       }
 
       case "get_table_schema": {
