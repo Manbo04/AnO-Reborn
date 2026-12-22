@@ -58,3 +58,8 @@ monitor.log
 # `python3 scripts/bundle_game_css.py` locally if you need it for dev.
 static/style.min.css
 ._*
+
+# OS / tool junk (these had been committed)
+.DS_Store
+.coverage
+node_modules/
