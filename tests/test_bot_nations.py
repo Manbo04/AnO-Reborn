@@ -457,3 +457,107 @@ def test_counterattack_player_win_is_reported_as_victory(monkeypatch):
     )
     news = [p for s, p in cur.sql if s.startswith("INSERT INTO news")]
     assert "Victory" in news[0][1]
+
+
+def test_one_failed_spawn_does_not_stop_other_humans(monkeypatch):
+    """A spawn error for one human used to zero the whole budget (P6 overflow bug)."""
+    humans = [
+        {"id": 1, "provinces": 3, "strength": 5_000.0, "army_share": 0.3},
+        {"id": 2, "provinces": 3, "strength": 90_000_000.0, "army_share": 0.3},
+        {"id": 3, "provinces": 9, "strength": 900_000.0, "army_share": 0.5},
+    ]
+    attempts, created = [], []
+
+    class Cur:
+        def execute(self, *a, **k):
+            pass
+
+    class Conn:
+        rollbacks = 0
+
+        def commit(self):
+            pass
+
+        def rollback(self):
+            Conn.rollbacks += 1
+
+    monkeypatch.setattr(service, "fetch_humans", lambda cur: humans)
+    monkeypatch.setattr(service, "fetch_bots", lambda cur: [])
+
+    def fake_create(conn, cur, *, human, tier, archetype=None):
+        attempts.append(human["id"])
+        if human["id"] == 2:
+            raise RuntimeError("integer out of range")
+        created.append(human["id"])
+        return 500 + len(attempts)
+
+    monkeypatch.setattr(service, "create_bot", fake_create)
+    out = service.ensure_coverage(Conn(), Cur())
+
+    assert out["failed"] == 1
+    assert Conn.rollbacks == 1
+    assert 1 in created and 3 in created, "other humans must still get bots"
+    assert attempts.count(2) == 1, "a failing human is tried once per run, not once per tier"
+
+
+def test_failed_spawns_are_bounded_by_the_run_budget(monkeypatch):
+    humans = [
+        {"id": i, "provinces": 2, "strength": 1e9 * i, "army_share": 0.3}
+        for i in range(1, service.MAX_SPAWN_PER_RUN + 20)
+    ]
+    attempts = []
+
+    class Cur:
+        def execute(self, *a, **k):
+            pass
+
+    class Conn:
+        def commit(self):
+            pass
+
+        def rollback(self):
+            pass
+
+    monkeypatch.setattr(service, "fetch_humans", lambda cur: humans)
+    monkeypatch.setattr(service, "fetch_bots", lambda cur: [])
+
+    def always_fails(conn, cur, *, human, tier, archetype=None):
+        attempts.append(human["id"])
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(service, "create_bot", always_fails)
+    out = service.ensure_coverage(Conn(), Cur())
+    assert len(attempts) == out["failed"] <= service.MAX_SPAWN_PER_RUN
+
+
+def test_population_per_province_can_exceed_int32_and_the_column_is_bigint():
+    """size_bot() routinely exceeds 2**31 for big nations, so the column must be BIGINT."""
+    size = profiles.size_bot(
+        provinces=2,
+        target_strength=5e9,
+        army_share=0.3,
+        archetype="Balanced",
+        tier="even",
+        resource_names=[],
+    )
+    assert size["population_per_province"] > 2**31 - 1
+
+    executed = []
+
+    class Cur:
+        def execute(self, sql, params=None):
+            executed.append(sql)
+
+    service.ensure_schema(Cur())
+    ddl = " ".join(executed)
+    assert "population_per_province BIGINT" in ddl
+    assert "population_per_province INTEGER" not in ddl
+
+    import pathlib
+
+    migration = (
+        pathlib.Path(__file__).resolve().parent.parent
+        / "migrations"
+        / "20261218_2200_bot_population_bigint.sql"
+    )
+    assert "TYPE BIGINT" in migration.read_text()

@@ -37,7 +37,7 @@ def ensure_schema(cur) -> None:
             archetype TEXT NOT NULL,
             tier TEXT NOT NULL,
             provinces INTEGER NOT NULL,
-            population_per_province INTEGER NOT NULL,
+            population_per_province BIGINT NOT NULL,
             army_share DOUBLE PRECISION NOT NULL,
             target_strength BIGINT NOT NULL,
             created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -331,6 +331,7 @@ def ensure_coverage(conn, cur) -> Dict[str, int]:
     bots = fetch_bots(cur)
     budget = min(profiles.MAX_BOTS - len(bots), MAX_SPAWN_PER_RUN)
     created = 0
+    failed = 0
     in_range_ids = set()
 
     # Least-covered first, biggest first on ties: large nations have few
@@ -357,7 +358,10 @@ def ensure_coverage(conn, cur) -> Dict[str, int]:
             except Exception:
                 conn.rollback()
                 logger.exception("bots: spawn failed for human %s", human["id"])
-                budget = 0
+                # Skip to the next human; the failed attempt still spends a slot so
+                # a persistent error cannot turn into unbounded retries.
+                failed += 1
+                budget -= 1
                 break
             budget -= 1
             created += 1
@@ -373,7 +377,12 @@ def ensure_coverage(conn, cur) -> Dict[str, int]:
             (list(in_range_ids),),
         )
     conn.commit()
-    return {"humans": len(humans), "bots": len(bots), "created": created}
+    return {
+        "humans": len(humans),
+        "bots": len(bots),
+        "created": created,
+        "failed": failed,
+    }
 
 
 # --------------------------------------------------------------------------
