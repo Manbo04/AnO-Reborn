@@ -454,11 +454,7 @@ def coalition(coalition_id):
                 except Exception:
                     ingoing_ids = []
 
-                col_ids = []
-                col_names = []
-                trt_names = []
-                trt_descriptions = []
-
+                treaty_rows = []
                 # OPTIMIZATION: Batch fetch all treaty data in ONE query instead of N*2 queries
                 if ingoing_ids:
                     placeholders = ",".join(["%s"] * len(ingoing_ids))
@@ -466,28 +462,13 @@ def coalition(coalition_id):
                         f"""SELECT t.id, t.col1_id, t.treaty_name, t.treaty_description, c.name
                             FROM treaties t
                             JOIN colNames c ON t.col1_id = c.id
-                            WHERE t.id IN ({placeholders})""",
+                            WHERE t.id IN ({placeholders})
+                            ORDER BY t.id ASC""",
                         tuple(ingoing_ids),
                     )
-                    for row in db.fetchall():
-                        (
-                            treaty_id,
-                            col_id,
-                            treaty_name,
-                            treaty_description,
-                            coalition_name,
-                        ) = row
-                        col_ids.append(col_id)
-                        trt_names.append(treaty_name)
-                        trt_descriptions.append(treaty_description)
-                        col_names.append(coalition_name)
+                    treaty_rows = db.fetchall()
 
-                ingoing_treaties = {}
-                ingoing_treaties["ids"] = (ingoing_ids,)
-                ingoing_treaties["col_ids"] = (col_ids,)
-                ingoing_treaties["col_names"] = (col_names,)
-                ingoing_treaties["treaty_names"] = (trt_names,)
-                ingoing_treaties["treaty_descriptions"] = trt_descriptions
+                ingoing_treaties = build_ingoing_treaties(treaty_rows)
                 ingoing_length = len(ingoing_ids)
             except Exception:
                 ingoing_treaties = {}
@@ -1398,16 +1379,52 @@ def give_position():
         return redirect(f"/coalition/{coalition_id}#government")
 
 
+def build_ingoing_treaties(rows):
+    """Template view of pending treaty offers.
+
+    ``rows`` are ``(treaty_id, offering_coalition_id, treaty_name, description,
+    offering_coalition_name)`` tuples. Every value is a plain list in the same order,
+    so the template can ``zip`` them into one row per offer.
+    """
+    return {
+        "ids": [r[0] for r in rows],
+        "col_ids": [r[1] for r in rows],
+        "treaty_names": [r[2] for r in rows],
+        "treaty_descriptions": [r[3] for r in rows],
+        "col_names": [r[4] for r in rows],
+    }
+
+
+def _request_coalition_id(db, applicant_id, actor_id):
+    """Coalition holding ``applicant_id``'s join request that ``actor_id`` belongs to.
+
+    ``requests`` is not unique on the applicant: a user can apply to several
+    invite-only coalitions. Taking whichever row Postgres returns first sent the
+    leader of the *other* coalition to "Insufficient permissions". Falls back to the
+    unscoped lookup so callers outside any such coalition still get the permission
+    error rather than "no request".
+    """
+    db.execute(
+        f"SELECT r.colId FROM requests r JOIN {_members_tbl()} m "
+        "ON m.colid = r.colId AND m.userid = %s WHERE r.reqId = %s ORDER BY r.colId",
+        (actor_id, applicant_id),
+    )
+    row = db.fetchone()
+    if row:
+        return row[0]
+    db.execute("SELECT colId FROM requests WHERE reqId=%s ORDER BY colId", (applicant_id,))
+    row = db.fetchone()
+    return row[0] if row else None
+
+
 # Route for accepting a coalition join request
 def adding(uId):
     with get_request_cursor() as db:
-        db.execute("SELECT colId FROM requests WHERE reqId=(%s)", (uId,))
-        row = db.fetchone()
-        if not row:
-            return error(400, "User hasn't posted a request to join")
-        coalition_id = row[0]
-
         cId = session["user_id"]
+        coalition_id = _request_coalition_id(db, uId, cId)
+        if coalition_id is None:
+            return error(400, "User hasn't posted a request to join")
+
         guard = _require_coalition_member(
             db,
             cId,
@@ -1451,13 +1468,11 @@ def adding(uId):
 # Route for removing a join request
 def removing_requests(uId):
     with get_request_cursor() as db:
-        db.execute("SELECT colId FROM requests WHERE reqId=%s", (uId,))
-        row = db.fetchone()
-        if not row:
-            return error(400, "User hasn't posted a request to join this coalition.")
-        coalition_id = row[0]
-
         cId = session["user_id"]
+        coalition_id = _request_coalition_id(db, uId, cId)
+        if coalition_id is None:
+            return error(400, "User hasn't posted a request to join this coalition.")
+
         guard = _require_coalition_member(
             db,
             cId,
@@ -2428,8 +2443,15 @@ def accept_bank_request(bankId):
         # Verify the requester is still in the coalition
         db.execute(f"SELECT role FROM {_members_tbl()} WHERE userid=%s AND colid=%s", (user_id, coalition_id))
         if not db.fetchone():
+            # error() would roll the DELETE back (status >= 400 aborts the request
+            # transaction) and the dead request would stay in the queue forever.
             db.execute("DELETE FROM colBanksRequests WHERE id=(%s)", (bankId,))
-            return error(400, "The user who requested this is no longer in the coalition.")
+            flash(
+                "That request was removed: the user who made it is no longer in "
+                "the coalition.",
+                "warning",
+            )
+            return redirect(f"/coalition/{coalition_id}#bank")
 
         result = withdraw(resource, amount, user_id, coalition_id, actor_id=cId)
         if result is not None:
