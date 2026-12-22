@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8">
+<div id="command-briefing"></div><output>FAIL</output>
+<script>
+let built = false;
+window.fetch = async path => {
+    if (path !== '/api/tour/state') throw Error('unexpected network request');
+    const steps = ['farms','stores'].map(key => ({
+        key, kind:'state', title:key, brief:'Build one', href:'/province/1',match:'/province/'
+    }));
+    return {ok:true,json:async()=>({ok:true,active:true,steps,total:2,current:+built,
+        newly_completed:built ? [steps[0]] : []})};
+};
+</script>
+<script src="../../static/tour.js"></script>
+<script>
+const find = s => document.querySelector(s);
+addEventListener('load',()=>setTimeout(()=>{
+    if (find('.cb-title').textContent!=='farms' || find('a[href="/country#revenue"]')) return;
+    built=true;
+    document.dispatchEvent(new Event('ano:state-changed'));
+    setTimeout(()=>{
+        if (find('.cb-title').textContent!=='stores' || find('a[href="/country#revenue"]')?.textContent!=='Check Rations' ||
+            !find('.cb-card').textContent.includes('next hourly update') ||
+            !find('.cb-btn[href="/province/1"]') || !find('[data-cb=end]')) return;
+        find('[data-cb=min]').click();
+        if (find('.cb-card.on') || !find('.cb-pill.on')) return;
+        find('output').textContent='PASS';
+    },50);
+},50));
+</script>
