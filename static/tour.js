@@ -134,12 +134,16 @@
         var primary = here
             ? (step.kind === "state" ? '<button type="button" class="cb-btn" data-cb="show">Show me ▸</button>' : '<span class="cb-label">Look around · completing…</span>')
             : '<a class="cb-btn" href="' + esc(step.href) + '">Take me there ▸</a>';
+        // Show this once when the server confirms the farm and the store is next.
+        var harvest = step.key === "stores" && (state.newly_completed || []).some(function (item) {
+            return item.key === "farms";
+        }) ? '<p class="cb-brief">Your farm produces rations. <a href="/country#revenue" style="color:var(--cb-accent);text-decoration:underline">Check Rations</a> now and after the next hourly update. If you have a surplus, will you save it or trade it?</p>' : "";
         card.innerHTML =
             '<div class="cb-head"><span class="cb-label">Command briefing · ' + (state.current + 1) + "/" + state.total + "</span>" +
             '<button type="button" class="cb-icon" data-cb="min" aria-label="Minimize briefing">–</button></div>' +
             '<div class="cb-segs" style="grid-template-columns:repeat(' + state.total + ',1fr)">' + segs + "</div>" +
             '<div class="cb-body"><h3 class="cb-title">' + esc(step.title) + '</h3><p class="cb-brief">' + esc(step.brief) + "</p>" +
-            '<div class="cb-reward">' + chips(step.reward) + "</div>" +
+            harvest + '<div class="cb-reward">' + chips(step.reward) + "</div>" +
             '<div class="cb-actions">' + primary + '<button type="button" class="cb-link" data-cb="end">End briefing</button></div></div>';
         pill.innerHTML = "<i></i>Briefing <b>" + (state.current + 1) + "/" + state.total + "</b>";
         var min = getMin();
