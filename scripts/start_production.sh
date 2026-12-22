@@ -97,6 +97,7 @@ else
     --workers "${GUNICORN_WORKERS}" \
     --threads "${GUNICORN_THREADS}" \
     --worker-class gthread \
+    --config scripts/gunicorn.conf.py \
     --timeout 120 \
     --graceful-timeout 15 \
     --access-logfile - \
