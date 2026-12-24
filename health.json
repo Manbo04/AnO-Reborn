@@ -5,14 +5,14 @@
     "ok": true
   },
   "pipeline": {
-    "checked_at": "2026-12-24T19:10:30Z",
+    "checked_at": "2026-12-24T23:43:43Z",
     "msg": "ok",
     "ok": true
   },
   "site": {
-    "alerted_at": "2026-12-24T19:10:30Z",
-    "checked_at": "2026-12-24T19:10:30Z",
-    "healed_at": "2026-12-24T19:10:30Z",
+    "alerted_at": "2026-12-24T23:43:43Z",
+    "checked_at": "2026-12-24T23:43:43Z",
+    "healed_at": "2026-12-24T23:43:43Z",
     "msg": "/health failing (HTTP Error 530: <none>)",
     "ok": false,
     "since": "2026-12-24T11:53:26Z"
