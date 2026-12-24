@@ -1,24 +1,21 @@
 {
   "deploy": {
-    "checked_at": "2026-12-23T10:45:05Z",
+    "checked_at": "2026-12-24T03:38:37Z",
     "msg": "ok",
     "ok": true
   },
   "pipeline": {
-    "checked_at": "2026-12-23T23:27:09Z",
+    "checked_at": "2026-12-24T03:38:37Z",
     "msg": "ok",
     "ok": true
   },
   "site": {
-    "alerted_at": "2026-12-23T23:27:09Z",
-    "checked_at": "2026-12-23T23:27:09Z",
-    "healed_at": "2026-12-23T23:27:09Z",
-    "msg": "/health failing (HTTP Error 530: <none>)",
-    "ok": false,
-    "since": "2026-12-23T18:09:17Z"
+    "checked_at": "2026-12-24T03:38:37Z",
+    "msg": "ok",
+    "ok": true
   },
   "ticks": {
-    "checked_at": "2026-12-23T10:45:05Z",
+    "checked_at": "2026-12-24T03:38:37Z",
     "msg": "ok",
     "ok": true
   }
