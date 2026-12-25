@@ -1,24 +1,22 @@
 {
   "deploy": {
-    "checked_at": "2026-12-24T03:38:37Z",
-    "msg": "ok",
-    "ok": true
+    "checked_at": "2026-12-25T20:47:36Z",
+    "msg": "live game still runs 59ef5cf3, but 67fc3187 was deployed 4799 min ago and never went live",
+    "ok": true,
+    "pending": true
   },
   "pipeline": {
-    "checked_at": "2026-12-25T15:05:11Z",
+    "checked_at": "2026-12-25T20:47:36Z",
     "msg": "ok",
     "ok": true
   },
   "site": {
-    "alerted_at": "2026-12-25T15:05:11Z",
-    "checked_at": "2026-12-25T15:05:11Z",
-    "healed_at": "2026-12-25T15:05:11Z",
-    "msg": "/health failing (HTTP Error 530: <none>)",
-    "ok": false,
-    "since": "2026-12-24T11:53:26Z"
+    "checked_at": "2026-12-25T20:47:36Z",
+    "msg": "ok",
+    "ok": true
   },
   "ticks": {
-    "checked_at": "2026-12-24T03:38:37Z",
+    "checked_at": "2026-12-25T20:47:36Z",
     "msg": "ok",
     "ok": true
   }
