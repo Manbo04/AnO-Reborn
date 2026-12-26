@@ -1,49 +1,23 @@
 name: Health watchdog
 
-# Hourly outside-in check of the live game (site up, ticks running, latest
-# deploy actually live, deploy job green). Restarts Railway services when it
-# safely can, posts to #staff-chat on changes, pings Dede only if a restart
-# didn't fix it. See scripts/community/watchdog.py.
+# Retired Railway watchdog: Contabo is now the production origin.
+# VPS-local recovery and independent HTTPS monitoring are authoritative.
+# Keep this manual diagnostic read-only; never pass Railway or Discord credentials.
 on:
-  schedule:
-    - cron: "37 * * * *"
   workflow_dispatch:
 
-concurrency:
-  group: health-watchdog
-  cancel-in-progress: false
-
 permissions:
-  contents: write
-  actions: read
+  contents: read
 
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
-        with:
-          ref: community-queue
-          path: community-queue
-      - name: Check production
-        env:
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/community/watchdog.py --queue community-queue
-      - name: Save state
-        if: always()
-        working-directory: community-queue
+      - name: Check Contabo-served public endpoints
         run: |
-          git config user.name "ano-community-bot"
-          git config user.email "community-bot@users.noreply.github.com"
-          git add -A
-          git diff --cached --quiet && exit 0
-          git commit -q -m "watchdog $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3 4 5; do
-            git pull -q --rebase origin community-queue && git push -q origin HEAD:community-queue && exit 0
-            sleep 5
+          set -eu
+          for path in health ready deploy-info api/economy/status; do
+            curl --fail --silent --show-error --max-time 20 --retry 1 "https://affairsandorder.org/$path"
+            printf '\n'
           done
-          exit 1
